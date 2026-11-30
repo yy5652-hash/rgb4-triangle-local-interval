@@ -2,6 +2,8 @@
 
 **Yi Yu**
 
+Zenodo: [doi:10.5281/zenodo.24681921](https://doi.org/10.5281/zenodo.24681921) (version 1.0; all versions: [doi:10.5281/zenodo.24681920](https://doi.org/10.5281/zenodo.24681920))
+
 Pozas-Kerstjens, Gisin and Renou (Phys. Rev. Lett. 130, 090201 (2023)) proved that the RGB4 distribution P_u of the triangle network is nonlocal for u in a middle interval, and expressed the expectation that P_u is nonlocal for every u with 1/√2 < u < u₀ ≈ 0.8860041, where u₀ is the threshold of the token-counting proof of Renou et al. (2019). This note shows that this full-interval expectation fails:
 
 1. **Exact local model at a witness.** At u = 21/√562 ≈ 0.8858315, three independent sources with seven states each and deterministic responses reproduce P_u exactly.
