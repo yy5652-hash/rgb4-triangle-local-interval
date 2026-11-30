@@ -1,0 +1,12 @@
+r = 121/562, u^2 = 441/562, uv = 231/562, T = h^3 = 3*11^3/281^3
+h = 11*3^(1/3)/281 ≈ 0.056458168233 (approximation)
+p = ab ≈ 0.106057483172  s = a+b ≈ 0.872454830855 (approximations)
+Delta = s^2-4p ≈ 0.336947499197  1-s-h ≈ 0.071087000912 (approximations)
+s exactly: (Fraction(19071470, 22187969), Fraction(814440, 6234819289), Fraction(135740, 22187969)) (coefficients of 1, c, c^2)
+p exactly: (Fraction(121, 1124), Fraction(0, 1), Fraction(-121, 157922))
+signs proved: h>0, p>0, s>0, Delta>0, 1-s-h>0
+standard convention: 0 of 64 ordered outputs differ; 20 Born cells nonzero; Born sum = 1
+mirror convention (pair read in reverse order, model mirrored): 0 of 64 differ; 20 nonzero
+negative control 'drop HH from chi1 rule': 11 of 64 cells differ (rejected)
+negative control 'add (E,D) to chi0 rule': 13 of 64 cells differ (rejected)
+RESULT: exact agreement on all 64 ordered outputs over 7^3 = 343 hidden triples; all seven source weights positive.

@@ -1,0 +1,5 @@
+endpoint u0          u = 0.88600409888645  min weight = 0.0  max |model - Born| = 2.43e-62  nonzero cells = 20  sum = 1.0
+midpoint in r        u = 0.885917821284905  min weight = 0.0223984  max |model - Born| = 3.89e-62  nonzero cells = 20  sum = 1.0
+witness 21/sqrt562   u = 0.885831535280155  min weight = 0.0282291  max |model - Born| = 7.78e-62  nonzero cells = 20  sum = 1.0
+at r = r0 - 1e-6 (u slightly above u0): T = -5.87466e-7 < 0, model undefined
+RESULT: numerical agreement to better than 1e-50 at all three points.

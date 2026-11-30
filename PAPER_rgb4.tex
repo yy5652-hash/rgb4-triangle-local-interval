@@ -1,0 +1,253 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\emergencystretch=1.5em
+\allowdisplaybreaks
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\cz}{\chi_0}
+\newcommand{\co}{\chi_1}
+
+\title[A local interval of RGB4 below $u_0$]{The RGB4 triangle-network distribution is local on an interval inside the conjectured nonlocal range}
+\author{Yi Yu}
+\address{New York University, New York, NY, USA}
+\date{30 November 2026}
+\keywords{quantum networks, triangle network, network nonlocality, RGB4, local model, exact verification}
+
+\begin{document}
+
+\begin{abstract}
+Pozas-Kerstjens, Gisin and Renou [Phys.\ Rev.\ Lett.\ \textbf{130}, 090201 (2023)] proved that the RGB4 distribution $P_u$ of the triangle network is nonlocal for $u$ in a middle interval, and raised the expectation that $P_u$ is nonlocal for every $u$ with $1/\sqrt2<u<u_0\approx0.8860041$, where $u_0$ is the threshold of the token-counting proof of Renou et al.\ (2019). We show that this full-interval expectation fails. At $u=21/\sqrt{562}\approx0.8858315$ three independent sources with seven states each and deterministic responses reproduce $P_u$ exactly. The same construction, with parameters given in closed form, is a triangle-local model for every $u\in[21/\sqrt{562},u_0]$. At the witness all source weights lie in a degree-six number field and all $64$ Born probabilities are rational. We verify the $64$ equalities in exact arithmetic in that field, and, for the whole interval, as polynomial identities modulo the defining relations of the parameters. Where in $(1/\sqrt2,\,21/\sqrt{562})$ the transition from nonlocal to local takes place remains open.
+\end{abstract}
+
+\maketitle
+
+\section{The question}
+
+\subsection{The distribution}
+In the triangle network three independent sources each connect two of three parties, and each party produces an output from the two systems it receives, with no inputs~\cite{Fritz,TavakoliReview}; see also~\cite{Gisin} for related network constructions. A distribution of the three outputs is \emph{triangle-local} if it can be written as
+\begin{equation}\label{eq:local}
+P(a_0,a_1,a_2)=\int d\mu_0(x_0)\,d\mu_1(x_1)\,d\mu_2(x_2)\;\prod_{i=0}^{2} p_i(a_i\mid x_{i-1},x_i),
+\end{equation}
+with independent hidden variables $x_0,x_1,x_2$ (indices mod $3$) and arbitrary response functions $p_i$; party $i$ reads the sources $i-1$ and $i$.
+
+The RGB4 family was introduced by Renou, B\"aumer, Boreiri, Brunner, Gisin and Beigi~\cite{Renou2019}. Each source emits $\ket{\psi^+}=(\ket{01}+\ket{10})/\sqrt2$. Each party measures its two qubits, ordered as (qubit from source $i-1$, qubit from source $i$), in the basis
+\begin{equation}\label{eq:basis}
+\ket{00},\qquad \cz=u\ket{01}+v\ket{10},\qquad \co=v\ket{01}-u\ket{10},\qquad \ket{11},\qquad v=\sqrt{1-u^2},
+\end{equation}
+with $0\le u\le1$. We write the four outputs as $0,\cz,\co,2$ (the labels are ours) and denote the resulting distribution by $P_u$. Throughout we put
+\[
+ r=1-u^2=v^2 .
+\]
+The source states and measurement basis are described immediately before Eq.~(2) of~\cite{PGR}; that equation lists the nonzero probabilities of $P_u$. Its Eq.~(1) defines triangle locality. If the qubit order at each party is reversed, $P_u$ changes only by a relabelling of the parties, and the model below transforms in the same way; the verification scripts check both orders.
+
+\subsection{The threshold \texorpdfstring{$u_0$}{u0}}
+Let $x_0\approx0.7850033$ be the unique real root of
+\begin{equation}\label{eq:cubic}
+ g(x)=4x^3+9x-9,
+\end{equation}
+and put $u_0=\sqrt{x_0}\approx0.8860040989$. Equivalently, with $C=(9+6\sqrt3)^{1/3}$, one has $x_0=(C-3/C)/2$ and $u_0=\sqrt{(C^2-3)/(2C)}$. Renou et al.~\cite[Theorem~1 and Appendix~A]{Renou2019} proved by token counting that $P_u$ is nonlocal for $u_0<u<1$. Their Appendix~D describes an endpoint local construction, with numerical support for its direction-0 parameters; the proof below establishes endpoint locality exactly. The threshold $u_0$ is defined immediately after Eq.~(3) of~\cite{PGR}; see also its Appendix~A.
+
+\begin{remark}[On the closed form of $u_0$]\label{rem:formula}
+The expression $(C-3/C)/2$ equals $x_0=u_0^2\approx0.7850$, not $u_0$: since $C^3-27/C^3=18$, $y=(C-3/C)/2$ satisfies $4y^3+9y=9$. Read as $u_0$, it would give the interval $(1/\sqrt2,\,0.7850)$, which does not contain the interval of Theorem~\ref{thm:main}.
+\end{remark}
+
+\subsection{The full-interval expectation}
+Pozas-Kerstjens, Gisin and Renou~\cite{PGR} proved triangle nonlocality throughout $0.7504\le u\le0.8101$, using inflation and computer-assisted certificates~\cite{PGRcode}. Motivated by the neural-network study of Kriv\'achy et al.~\cite{Krivachy}, the Discussion of~\cite{PGR} expresses the expectation of nonlocality throughout $1/\sqrt2<u<u_0$. We formulate their unnumbered expectation as Conjecture~\ref{conj} below.
+
+\begin{conjecture}[Full-interval nonlocality~\cite{PGR}]\label{conj}
+For every $u$ with $1/\sqrt2<u<u_0$, the distribution $P_u$ is not triangle-local.
+\end{conjecture}
+
+Conjecture~\ref{conj} is false.
+
+\begin{theorem}\label{thm:main}
+For every $u\in[21/\sqrt{562},\,u_0]$ the distribution $P_u$ is triangle-local. A model is given by three independent and identically distributed sources with seven states each and deterministic responses (Table~\ref{tab:model}). In particular $P_u$ is triangle-local at $u=21/\sqrt{562}\approx0.8858315353$, which lies in $(1/\sqrt2,u_0)$.
+\end{theorem}
+
+That $21/\sqrt{562}$ lies in the open interval is exact: $u^2=441/562>1/2$, and $g(441/562)<0$, so $441/562<x_0$.
+
+\section{The model}
+
+Fix $r\in[1-u_0^2,\;121/562]$, $u=\sqrt{1-r}$, $v=\sqrt r$. Define
+\begin{equation}\label{eq:params}
+\begin{gathered}
+T=3r^2-2(uv)^3,\qquad h=T^{1/3}\ (\text{real root}),\qquad p=\tfrac12\,(r-h^2),\qquad s=\frac{2r^2-T}{p},\\
+a,\,b=\tfrac12\Big(s\pm\sqrt{s^2-4p}\Big),
+\end{gathered}
+\end{equation}
+so that $a+b=s$ and $ab=p$. Each source independently draws a fair \emph{direction} bit and then a label from the conditional distribution in Table~\ref{tab:model}; thus a state has probability one half of its entry.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Direction & Labels & Conditional weights\\
+\midrule
+$0$ & $A,\ B,\ H,\ I$ & $a,\ b,\ h,\ 1-a-b-h$\\
+$1$ & $D,\ E,\ F$ & $\tfrac12,\ 2r,\ \tfrac12-2r$\\
+\bottomrule
+\end{tabular}
+\caption{The seven source states. Each party reads (left, right) $=$ (state of source $i-1$, state of source $i$).}\label{tab:model}
+\end{table}
+
+\noindent\emph{Responses.} Party $i$ reads the pair (left, right) of the states of sources $i-1$ and $i$:
+\begin{itemize}
+\item directions $(0,1)$: output $0$ (that is, $\ket{00}$); directions $(1,0)$: output $2$ ($\ket{11}$);
+\item directions $(0,0)$: output $\co$ exactly on $(A,B)$, $(B,A)$ and $(H,H)$, otherwise $\cz$;
+\item directions $(1,1)$: output $\cz$ exactly on the ordered pair $(D,E)$, otherwise $\co$.
+\end{itemize}
+In graph language, in direction $0$ the output $\co$ means that the two labels are adjacent in the graph on $\{A,B,H,I\}$ consisting of the edge $AB$ and a loop at $H$; in direction $1$ the output $\cz$ is a single directed pair. At $u=u_0$, $h=0$, and the direction-0 rule agrees with the three-label rule of~\cite[App.~D]{Renou2019}. For direction~1, that appendix uses two labels, whereas Table~\ref{tab:model} uses three; both realize $L_0=L_1=0$, $L_2=r$, $L_3=1-3r$. The new ingredient is the self-adjacent label $H$, whose weight $h=T^{1/3}$ supplies the triangle moment $T>0$ needed for $u<u_0$.
+
+\subsection*{Exact parameters at the witness}
+At $u=21/\sqrt{562}$ one has $r=121/562$, $uv=231/562$ and
+\[
+ T=\frac{3\cdot11^3}{281^3},\qquad h=\frac{11\cdot 3^{1/3}}{281},\qquad
+ p=\frac{121\,(281-2\cdot3^{2/3})}{4\cdot281^2},\qquad s=\frac{67870}{281\,(281-2\cdot3^{2/3})}.
+\]
+Thus $h,p,s\in K=\mathbb Q(3^{1/3})$, and $a,b\in K(\sqrt{s^2-4p})$, a field of degree $6$ over $\mathbb Q$; $a$ and $b$ are conjugate roots of an irreducible sextic, recorded in \texttt{anc/out/check\_interval\_symbolic.txt}. Numerically
+\[
+\begin{gathered}
+ a\approx0.7264633105,\qquad b\approx0.1459915203,\qquad h\approx0.0564581682,\\
+ 1-a-b-h\approx0.0710870009,\qquad 2r\approx0.4306050,\qquad \tfrac12-2r\approx0.0693950,
+\end{gathered}
+\]
+so all seven weights are positive.
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\subsection{Quantum side}
+Write $d_i\in\{0,1\}$ for the bit that source $i$ sends to party $i+1$; it sends $1-d_i$ to party $i$. Since $\ket{\psi^+}$ is symmetric this fixes the state, which is the uniform superposition of the eight strings $d\in\{0,1\}^3$, and party $i$ receives the computational basis state $\ket{d_{i-1},\,1-d_i}$. We call $d_i$ the direction of source $i$.
+
+\emph{Mixed direction strings.} If $d$ is not constant, exactly one party receives $\ket{00}$ (where $d_{i-1}=0,d_i=1$), exactly one receives $\ket{11}$, and the third receives $\ket{01}$ or $\ket{10}$. The positions of the outputs $0$ and $2$ determine $d$, so there is no interference: the Born probability is $\frac18$ times $|\langle\chi|01\rangle|^2$ or $|\langle\chi|10\rangle|^2$ for the spin output $\chi$ of the third party. In particular $\Pr(\co)=v^2=r$ on $\ket{01}$ and $\Pr(\cz)=v^2=r$ on $\ket{10}$.
+
+\emph{All-spin outputs.} Only $d=000$ (all parties receive $\ket{01}$) and $d=111$ (all receive $\ket{10}$) contribute. For a specified string with $j$ outputs $\co$ and $3-j$ outputs $\cz$, eight times the Born probability is
+\begin{equation}\label{eq:Sj}
+ S_j=\big(u^{3-j}v^{j}+(-1)^j v^{3-j}u^{j}\big)^2 .
+\end{equation}
+Every other output has probability zero.
+
+\subsection{Classical side, mixed directions}
+The response depends on the directions exactly as the quantum outputs $0,2$ do, so mixed direction strings carry probability $\frac18$ each in both models, with the same positions of $0$ and $2$. For the remaining party: if both its sources have direction $0$, then $\Pr(\co)=2ab+h^2=2p+h^2=r$; if both have direction $1$, then $\Pr(\cz)=\Pr(D)\Pr(E)=\tfrac12\cdot2r=r$, with the conditional weights of Table~\ref{tab:model}. This matches the quantum side.
+
+\subsection{Classical side, constant directions}
+\emph{Direction $1$.} Party $i$ outputs $\cz$ iff $(x_{i-1},x_i)=(D,E)$. Two parties cannot both do so: party $i$ forces $x_i=E$, which excludes party $i+1$ (it needs $x_i=D$), and $x_{i-1}=D$, which excludes party $i-1$ (it needs $x_{i-1}=E$). Each party does so with probability $r$. Hence, for a specified string with $j$ outputs $\co$, the direction-$1$ probabilities are
+\[
+ L_0=L_1=0,\qquad L_2=r,\qquad L_3=1-3r .
+\]
+\emph{Direction $0$.} We need the direction-$0$ law of the three outputs to be $R_j=S_j-L_j$ for a specified string with $j$ outputs $\co$. Both this target and the model law are exchangeable: the target depends only on $j$, and in the model the three labels are i.i.d.\ and adjacency is symmetric, so permuting the parties permutes the vertices of a triangle with i.i.d.\ labels. An exchangeable law on $\{\cz,\co\}^3$ is determined by the numbers $m_k$, $k=0,\dots,3$, giving the probability that $k$ specified parties all output $\co$ (inclusion--exclusion). For the target,
+\begin{equation}\label{eq:moments}
+ m_k=\sum_{j=k}^{3}\binom{3-k}{j-k}(S_j-L_j)=\big(1,\ r,\ 2r^2,\ T\big)_k .
+\end{equation}
+Indeed, summing $|\alpha+\beta|^2$ over the free positions, where $\alpha$ and $\beta$ are the amplitudes from $d=000$ and $d=111$, the cross term contains a factor $uv+v(-u)=0$ for each free position; so the quantum sums are $v^{2k}+u^{2k}$ for $k<3$, that is $2,1,r^2+(1-r)^2$, and $(v^3-u^3)^2$ for $k=3$. The direction-$1$ sums are $1,1-r,1-2r,1-3r$. Subtracting gives $1$, $r$, $2r^2$, and $(v^3-u^3)^2-1+3r=3r^2-2(uv)^3=T$, using $u^6+v^6=1-3u^2v^2$.
+
+In the model, $m_1$ is the probability of an edge, $m_2$ that of two edges sharing a vertex, and $m_3$ that of a triangle:
+\[
+ m_1=2ab+h^2,\qquad m_2=a\,b^2+b\,a^2+h\cdot h^2=ab(a+b)+h^3,\qquad m_3=h^3,
+\]
+where $m_2$ is computed by conditioning on the shared label (the neighbours of $A,B,H,I$ have total weight $b$, $a$, $h$, $0$, respectively), and $m_3=h^3$ because the edge $AB$ lies in no triangle. By~\eqref{eq:params}, $h^3=T$, $2ab+h^2=2p+h^2=r$ and $ab(a+b)+h^3=ps+T=2r^2$. Thus~\eqref{eq:moments} holds, and the model reproduces all $64$ probabilities wherever the weights are a probability distribution.
+
+\subsection{Admissibility on the interval}
+It remains to show that for $r\in[1-u_0^2,\,121/562]$ the quantities in~\eqref{eq:params} are real and all seven weights are nonnegative. Write
+\[
+ T(r)=r^{3/2}\big(3\sqrt r-2(1-r)^{3/2}\big).
+\]
+The bracket is strictly increasing in $r$. It vanishes at $r_0=1-x_0$: with $x=1-r$, the equation $3\sqrt r=2x^{3/2}$ is equivalent (both sides being nonnegative) to $9(1-x)=4x^3$, that is $g(x)=0$. Hence $T\ge0$ on the interval, $T(r_0)=0$, and $T$ is increasing there, so $0\le T\le T(121/562)=3993/22188041$ and $0\le h\le 0.0565$.
+
+Since $g(0.785)<0<g(0.7851)$, the interval is contained in $[0.2149,\,0.2154]$. On it, by monotonicity in each variable,
+\[
+\begin{aligned}
+ p&\in\big[\tfrac12(0.2149-0.0565^2),\ \tfrac12\,0.2154\big]\subset[0.10585,\,0.10770],\\
+ s&\in\Big[\tfrac{2\cdot0.2149^2-T(121/562)}{0.1077},\ \tfrac{2\cdot0.2154^2}{0.10585}\Big]\subset[0.8559,\,0.8767],
+\end{aligned}
+\]
+so $s^2-4p\ge0.30>0$, the numbers $a,b$ are real and positive (they are the roots of $z^2-sz+p$ with $s,p>0$), $1-a-b-h=1-s-h\ge0.066>0$, and $\tfrac12-2r\ge0.069>0$. At $r=r_0$ the label $H$ has weight $0$ and may be dropped. This proves Theorem~\ref{thm:main}.
+
+\begin{remark}
+Beyond $u_0$ the construction stops because $T<0$. In the other direction the same formulas remain admissible somewhat below $21/\sqrt{562}$; numerically the weight of $I$ reaches zero near $u\approx0.885037$. We do not use this.
+\end{remark}
+
+\section{Exact verification}\label{sec:verify}
+
+The ancillary directory \texttt{anc/} contains three programs, written for this note and independent of the programs in our working record. They run in under two seconds in total (Python~3.12, SymPy~1.14.0, mpmath~1.3.0); \texttt{run\_all.sh} checks the SHA-256 sums of all files, runs the programs and compares their outputs with the recorded ones.
+
+\begin{enumerate}
+\item \texttt{check\_witness\_field.py} uses only Python's exact rationals. It computes the Born probabilities at $u=21/\sqrt{562}$ by contracting the eight amplitudes in $\mathbb Q(\sqrt{562})$; all $64$ are rational, $20$ are nonzero, and they sum to $1$. It builds $K=\mathbb Q(c)$, $c^3=3$, and $L=K(w)$, $w^2=s^2-4p$, with explicit arithmetic, and computes all $64$ model probabilities by enumerating the $7^3=343$ hidden triples. All $64$ differences are zero as elements of $L$. Since $c\mapsto3^{1/3}$, $w\mapsto\sqrt{s^2-4p}$ defines a ring homomorphism to $\mathbb R$, the real probabilities agree. The signs $h,p,s,s^2-4p,1-s-h>0$ are proved by rational interval arithmetic for $3^{1/3}$. The program repeats the comparison with the reversed qubit order and mirrored model, and confirms that two altered response tables are rejected (in $11$ and $13$ cells).
+\item \texttt{check\_interval\_symbolic.py} proves the identity for all $u$ at once. In $\mathbb Q[a,b,h,u,v]$ let $I$ be the ideal generated by $u^2+v^2-1$, $h^3-3v^4+2u^3v^3$, $2ab+h^2-v^2$ and $ab(a+b)+h^3-2v^4$. For every one of the $64$ outputs, the model probability minus the Born probability, both as polynomials, reduces to zero modulo a Gr\"obner basis of $I$ (and $1\notin I$). The program also checks the rational bounds of the admissibility argument, the facts $g(441/562)<0$ and $441/562>1/2$, the closed forms of $p$ and $s$, the minimal polynomials, and the statement of Remark~\ref{rem:formula}.
+\item \texttt{check\_numeric\_crosscheck.py} is a sanity check, not part of the proof: with $60$-digit arithmetic it builds the six-qubit state vector and the product projectors directly and compares with the model at $u_0$, at the midpoint, and at the witness (differences below $10^{-61}$), and confirms $T<0$ just above $u_0$.
+\end{enumerate}
+
+During its development the construction was also checked with separate programs, which are not part of \texttt{anc/}.
+
+\section{What remains open}\label{sec:open}
+
+Table~\ref{tab:status} summarises the status of $P_u$ on $(1/\sqrt2,1)$. Only the row $[21/\sqrt{562},u_0]$ is a claim of this note (Theorem~\ref{thm:main}); the rows marked ``unverified record'' are computer-assisted results from our working record and are not verified in this note. They were checked by exact replays and by AI referees, but not by human referees, and their certificates are not part of \texttt{anc/}. We list them to indicate where the transition can be.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\toprule
+Range of $u$ & Status & Source\\
+\midrule
+$(1/\sqrt2,\ \sqrt{7/12}\,]\approx(0.7071,\,0.7638]$ & nonlocal & unverified record claim: analytic, via the token-conditioned reduction of~\cite{PGR} and an elementary binary-triangle bound (up to $\sqrt{113/200}\approx0.7517$ also reported in our working record)\\
+$[0.7504,\ 0.8101]$ & nonlocal & \cite{PGR}, inflation\\
+$(0.8101,\ 0.8384857904]$ & nonlocal & unverified record claim: rational inflation-type certificates\\
+$(0.8384857904,\ 0.8403814515)$ & \textbf{open} & ---\\
+$[0.8403814515,\ 21/\sqrt{562})$ & local & unverified record claim: explicit finite models (up to $7$ states)\\
+$[21/\sqrt{562},\ u_0]$ & local & Theorem~\ref{thm:main}\\
+$(u_0,\ 1)$ & nonlocal & \cite[Theorem~1]{Renou2019}, token counting\\
+\bottomrule
+\end{tabular}
+\caption{Status of the RGB4 distribution. In $r=1-u^2$ the open window is $0.293759016\ldots<r<0.296941579\ldots$. Decimal endpoints round the reported nonlocal and local ranges inward, and consequently round the displayed unclassified window outward.}\label{tab:status}
+\end{table}
+
+In terms of $r$, the working record reports locality through $r_*=0.2937590160251806\ldots$ from below and nonlocality from $\hat r=0.2969415792117577\ldots$ upward. Conditional on the reported interval claims, the intervening open interval $r_*<r<\hat r$, of width about $3.2\times10^{-3}$, remains unclassified. These claims do not imply that a transition lies strictly inside that open interval: a boundary could occur at the reported local endpoint $r_*$. We do not know whether the local set in $1/\sqrt2<u\le u_0$ is a single interval.
+
+We regard the following as the natural question.
+
+\medskip\noindent\textbf{Open problem.} Determine the set of $u\in(1/\sqrt2,u_0]$ for which $P_u$ is triangle-local. In particular, is this set an interval $[u_c,u_0]$, and what is $u_c$?
+
+\medskip
+Theorem~\ref{thm:main} also shows that the local point $u_0$ is not isolated: locality persists on an interval below the token-counting threshold.
+
+\section*{Relation to the literature}
+The construction extends the endpoint model of~\cite[App.~D]{Renou2019}. Searches recorded on 27--28 November 2026 (arXiv and citing papers of~\cite{PGR}, the companion repository~\cite{PGRcode}, GitHub, Zenodo, OpenReview and general indexes, with queries such as ``RGB4 triangle local model'' and ``RGB4 0.7504 0.8101'') found no explicit local model for RGB4 at an interior point of $(1/\sqrt2,u_0)$. To the best of our knowledge, Theorem~\ref{thm:main}, which gives an exactly verified triangle-local model on a nondegenerate interval below $u_0$, has not appeared before. A targeted check of the relevant original literature was updated on 30 November 2026. Pl\'avala~\cite{Plavala} studies RGB4 with randomized routing, using additional data from rounds in which the two parties read different source copies. Its discussion of a numerical triangle-local model at $u^2\approx0.785$ refers to the endpoint construction of~\cite{Renou2019}.
+
+\section*{AI statement}
+According to the author's records, the construction, its proof and the results listed as ``record'' in Table~\ref{tab:status} were produced in a series of sessions of OpenAI's Codex (GPT-6.2 models), and each session was reviewed by a separate AI referee (OpenAI GPT-6.2), which also re-ran the exact checks. Anthropic's Claude (Claude Opus~5.5, in Claude Code) wrote this manuscript and the three programs in \texttt{anc/}, and ran them. The author directed the work and is responsible for all statements. These AI checks are not human peer review. No human referee has checked this note, and no part of it has been formalised in a proof assistant. The source locations and bibliographic details were checked against accessible original articles and preprints during the final review.
+
+\begin{thebibliography}{99}
+
+\bibitem{PGR} A.~Pozas-Kerstjens, N.~Gisin and M.-O.~Renou, \emph{Proofs of network quantum nonlocality in continuous families of distributions}, Phys.\ Rev.\ Lett.\ \textbf{130}, 090201 (2023); arXiv:2203.16543.
+
+\bibitem{PGRcode} A.~Pozas-Kerstjens, N.~Gisin and M.-O.~Renou, \emph{triangle-quantum-nonlocality}, computational appendix to~\cite{PGR}, \url{https://github.com/apozas/triangle-quantum-nonlocality}.
+
+\bibitem{Renou2019} M.-O.~Renou, E.~B\"aumer, S.~Boreiri, N.~Brunner, N.~Gisin and S.~Beigi, \emph{Genuine quantum nonlocality in the triangle network}, Phys.\ Rev.\ Lett.\ \textbf{123}, 140401 (2019); arXiv:1905.04902.
+
+\bibitem{Krivachy} T.~Kriv\'achy, Y.~Cai, D.~Cavalcanti, A.~Tavakoli, N.~Gisin and N.~Brunner, \emph{A neural network oracle for quantum nonlocality problems in networks}, npj Quantum Inf.\ \textbf{6}, 70 (2020); arXiv:1907.10552.
+
+\bibitem{Boreiri} S.~Boreiri, B.~Ulu, N.~Brunner and P.~Sekatski, \emph{Noise-robust proofs of quantum network nonlocality}, Quantum \textbf{9}, 1830 (2025); arXiv:2311.02182.
+
+\bibitem{Fritz} T.~Fritz, \emph{Beyond Bell's theorem: correlation scenarios}, New J.\ Phys.\ \textbf{14}, 103001 (2012).
+
+\bibitem{Inflation} E.~Wolfe, R.~W.~Spekkens and T.~Fritz, \emph{The inflation technique for causal inference with latent variables}, J.\ Causal Inference \textbf{7}, 20170020 (2019); arXiv:1609.00672.
+
+\bibitem{TavakoliReview} A.~Tavakoli, A.~Pozas-Kerstjens, M.-X.~Luo and M.-O.~Renou, \emph{Bell nonlocality in networks}, Rep.\ Prog.\ Phys.\ \textbf{85}, 056001 (2022); arXiv:2104.10700.
+
+\bibitem{Gisin} N.~Gisin, \emph{Entanglement 25 years after quantum teleportation: testing joint measurements in quantum networks}, Entropy \textbf{21}, 325 (2019); arXiv:1809.10901.
+
+\bibitem{Plavala} M.~Pl\'avala, \emph{Randomized routing: ruling out classical networks without trusting source independence}, arXiv:2611.20866 (2026).
+
+\end{thebibliography}
+
+\end{document}

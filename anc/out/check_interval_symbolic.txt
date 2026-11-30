@@ -1,0 +1,17 @@
+sympy 1.14.0
+Part 2: admissibility on [1-u0^2, 121/562], using the bounds
+        0.2149 <= r <= 0.2154, 0 <= T <= 3993/22188041, 0 <= h <= 0.0565; resulting bounds:
+        p in [0.10585, 0.10770], s in [0.85593, 0.87663], Delta >= 0.30182, 1-s-h >= 0.06687, 1/4-r >= 0.0346
+Part 3: (C - 3/C)/2 with C = (9+6 sqrt3)^(1/3) has minimal polynomial 4x^3+9x-9,
+        so it equals x0 = u0^2 = 0.785003263243590, while u0 = sqrt(x0) = sqrt((C^2-3)/(2C)) = 0.886004098886450
+        witness u1 = 21/sqrt(562) = 0.885831535280155; 1/sqrt(2) = 0.707106781186548
+        h        = 0.056458168232674349486 ; minimal polynomial degree 3
+        a        = 0.72646331051845377277 ; minimal polynomial degree 6
+        b        = 0.14599152033681795910 ; minimal polynomial degree 6
+        1-a-b-h  = 0.071087000912053918643 ; minimal polynomial degree 3
+        minimal polynomial of a and b: 699093789204956165112896*x**6 - 1802699412642316926925440*x**5 + 1775264055433724696469552*x**4 - 832074689829974479845440*x**3 + 191109386750427658605708*x**2 - 20891241714815960591400*x + 872150053587167454121
+        p = 121(281 - 2*3^(2/3))/(4*281^2), s = 67870/(281(281 - 2*3^(2/3)))
+        at u0: h = 0, ab = r0/2, a+b = 4 r0, r0 = 1-u0^2 = 0.214996736756410
+Part 1: all 64 differences (model - Born) lie in the ideal I; 44 outputs have identically zero Born amplitude.
+        Groebner basis (grevlex, a>b>h>u>v) has 9 elements; 1 is not in I.
+RESULT: identity holds on the whole variety; weights admissible on [1-u0^2, 121/562].
