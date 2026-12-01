@@ -1,0 +1,3 @@
+independent integer-root intervals passed for the endpoint and both retention tests
+12 full 64-cell laws; eight cut vertices; all three conditional resets exact
+unsymmetrized path LP: 630 feasible basis vertices; six 64-cell maximizers

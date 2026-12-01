@@ -1,0 +1,2 @@
+Primal simplex leaves by common support size: [1, 11281, 381412, 4489479]
+Primal simplex leaves by common support size: [1, 7316, 152364, 1100640]

@@ -1,0 +1,6 @@
+2048 closed boxes: all perturbed source weights strictly positive
+64 closed boxes: one-percent TV bounds for the full strip
+20 hidden assignments per role: 8 rational target cells enclosed to < 1e-77
+1,024 r boxes at both visibility endpoints: six-mode swap model positive
+64 exact Born cells: 56 labeled coarse-containing matches, 4 fine counts, 6 labeled discrepancies, TV = s/2
+24 rational hidden assignments: 60/64 exact labeled Born cells, all swap orbits exact, TV = s/4

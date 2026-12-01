@@ -12,21 +12,22 @@
 \newtheorem{remark}{Remark}
 \emergencystretch=1.5em
 \allowdisplaybreaks
+\raggedbottom
 
 \newcommand{\ket}[1]{\lvert #1\rangle}
 \newcommand{\cz}{\chi_0}
 \newcommand{\co}{\chi_1}
 
-\title[A local interval of RGB4 below $u_0$]{The RGB4 triangle-network distribution is local on an interval inside the conjectured nonlocal range}
-\author{Yi Yu}
-\address{New York University, New York, NY, USA}
+\title[Locality and nonlocality of RGB4]{Exact local and nonlocal intervals for RGB4 in the triangle network}
+\author[Yi Yu]{Yi Yu, New York University}
+\hypersetup{pdftitle={Exact local and nonlocal intervals for RGB4 in the triangle network},pdfauthor={Yi Yu}}
 \date{30 November 2026}
 \keywords{quantum networks, triangle network, network nonlocality, RGB4, local model, exact verification}
 
 \begin{document}
 
 \begin{abstract}
-Pozas-Kerstjens, Gisin and Renou [Phys.\ Rev.\ Lett.\ \textbf{130}, 090201 (2023)] proved that the RGB4 distribution $P_u$ of the triangle network is nonlocal for $u$ in a middle interval, and raised the expectation that $P_u$ is nonlocal for every $u$ with $1/\sqrt2<u<u_0\approx0.8860041$, where $u_0$ is the threshold of the token-counting proof of Renou et al.\ (2019). We show that this full-interval expectation fails. At $u=21/\sqrt{562}\approx0.8858315$ three independent sources with seven states each and deterministic responses reproduce $P_u$ exactly. The same construction, with parameters given in closed form, is a triangle-local model for every $u\in[21/\sqrt{562},u_0]$. At the witness all source weights lie in a degree-six number field and all $64$ Born probabilities are rational. We verify the $64$ equalities in exact arithmetic in that field, and, for the whole interval, as polynomial identities modulo the defining relations of the parameters. Where in $(1/\sqrt2,\,21/\sqrt{562})$ the transition from nonlocal to local takes place remains open.
+Pozas-Kerstjens, Gisin and Renou expected the RGB4 distribution \(P_u\) in the triangle network to be nonlocal throughout \(1/\sqrt2<u<u_0\approx0.8860041\). We give exact independent-source models for every \(u\in[u_*,u_0]\), with \(u_*=0.84038145146999723\ldots\). The endpoint has full source sizes \((5,5,6)\) and deterministic stations. We retain the seven-state model at \(u=21/\sqrt{562}\), where all 64 probabilities agree exactly in a number field. Together with the published inflation range \(0.7504\le u\le0.8101\) of Pozas-Kerstjens, Gisin and Renou, an analytic parity bound, rational inflation duals and a transport that preserves source independence prove unrestricted nonlocality for \(1/\sqrt2<u\le u_N=0.83848579045100237\ldots\). The open window is \(u_N<u<u_*\). In this window a constructive reduction isolates a single conditional binary triangle as the remaining feasibility problem. At \(1-u^2=16641/56641\), a triangle-local model attains interference visibility \(0.9998983333932528678\ldots\), while the supremum with a full source of at most four states is between \(0.9924045854\) and \(0.992405\). We supply exact certificates for the continuous intervals, source-support bounds and visibility brackets.
 \end{abstract}
 
 \maketitle
@@ -55,11 +56,7 @@ Let $x_0\approx0.7850033$ be the unique real root of
 \begin{equation}\label{eq:cubic}
  g(x)=4x^3+9x-9,
 \end{equation}
-and put $u_0=\sqrt{x_0}\approx0.8860040989$. Equivalently, with $C=(9+6\sqrt3)^{1/3}$, one has $x_0=(C-3/C)/2$ and $u_0=\sqrt{(C^2-3)/(2C)}$. Renou et al.~\cite[Theorem~1 and Appendix~A]{Renou2019} proved by token counting that $P_u$ is nonlocal for $u_0<u<1$. Their Appendix~D describes an endpoint local construction, with numerical support for its direction-0 parameters; the proof below establishes endpoint locality exactly. The threshold $u_0$ is defined immediately after Eq.~(3) of~\cite{PGR}; see also its Appendix~A.
-
-\begin{remark}[On the closed form of $u_0$]\label{rem:formula}
-The expression $(C-3/C)/2$ equals $x_0=u_0^2\approx0.7850$, not $u_0$: since $C^3-27/C^3=18$, $y=(C-3/C)/2$ satisfies $4y^3+9y=9$. Read as $u_0$, it would give the interval $(1/\sqrt2,\,0.7850)$, which does not contain the interval of Theorem~\ref{thm:main}.
-\end{remark}
+and put $u_0=\sqrt{x_0}\approx0.8860040989$. Equivalently, with $\rho=(9+6\sqrt3)^{1/3}$, one has $x_0=(\rho-3/\rho)/2$ and $u_0=\sqrt{(\rho^2-3)/(2\rho)}$. Renou et al.~\cite[Theorem~1 and Appendix~A]{Renou2019} proved by token counting that $P_u$ is nonlocal for $u_0<u<1$. Their Appendix~D describes an endpoint local construction, with numerical support for its direction-0 parameters; the proof below establishes endpoint locality exactly. The threshold $u_0$ is defined immediately after Eq.~(3) of~\cite{PGR}; see also its Appendix~A.
 
 \subsection{The full-interval expectation}
 Pozas-Kerstjens, Gisin and Renou~\cite{PGR} proved triangle nonlocality throughout $0.7504\le u\le0.8101$, using inflation and computer-assisted certificates~\cite{PGRcode}. Motivated by the neural-network study of Kriv\'achy et al.~\cite{Krivachy}, the Discussion of~\cite{PGR} expresses the expectation of nonlocality throughout $1/\sqrt2<u<u_0$. We formulate their unnumbered expectation as Conjecture~\ref{conj} below.
@@ -68,7 +65,7 @@ Pozas-Kerstjens, Gisin and Renou~\cite{PGR} proved triangle nonlocality througho
 For every $u$ with $1/\sqrt2<u<u_0$, the distribution $P_u$ is not triangle-local.
 \end{conjecture}
 
-Conjecture~\ref{conj} is false.
+Conjecture~\ref{conj} is false. The following seven-state counterexample and its locality interval are retained from Version~1. Theorem~\ref{thm:local-extension} extends that interval in Version~2.
 
 \begin{theorem}\label{thm:main}
 For every $u\in[21/\sqrt{562},\,u_0]$ the distribution $P_u$ is triangle-local. A model is given by three independent and identically distributed sources with seven states each and deterministic responses (Table~\ref{tab:model}). In particular $P_u$ is triangle-local at $u=21/\sqrt{562}\approx0.8858315353$, which lies in $(1/\sqrt2,u_0)$.
@@ -81,7 +78,7 @@ That $21/\sqrt{562}$ lies in the open interval is exact: $u^2=441/562>1/2$, and 
 Fix $r\in[1-u_0^2,\;121/562]$, $u=\sqrt{1-r}$, $v=\sqrt r$. Define
 \begin{equation}\label{eq:params}
 \begin{gathered}
-T=3r^2-2(uv)^3,\qquad h=T^{1/3}\ (\text{real root}),\qquad p=\tfrac12\,(r-h^2),\qquad s=\frac{2r^2-T}{p},\\
+T_0=3r^2-2(uv)^3,\qquad h=T_0^{1/3}\ (\text{real root}),\qquad p=\tfrac12\,(r-h^2),\qquad s=\frac{2r^2-T_0}{p},\\
 a,\,b=\tfrac12\Big(s\pm\sqrt{s^2-4p}\Big),
 \end{gathered}
 \end{equation}
@@ -106,12 +103,12 @@ $1$ & $D,\ E,\ F$ & $\tfrac12,\ 2r,\ \tfrac12-2r$\\
 \item directions $(0,0)$: output $\co$ exactly on $(A,B)$, $(B,A)$ and $(H,H)$, otherwise $\cz$;
 \item directions $(1,1)$: output $\cz$ exactly on the ordered pair $(D,E)$, otherwise $\co$.
 \end{itemize}
-In graph language, in direction $0$ the output $\co$ means that the two labels are adjacent in the graph on $\{A,B,H,I\}$ consisting of the edge $AB$ and a loop at $H$; in direction $1$ the output $\cz$ is a single directed pair. At $u=u_0$, $h=0$, and the direction-0 rule agrees with the three-label rule of~\cite[App.~D]{Renou2019}. For direction~1, that appendix uses two labels, whereas Table~\ref{tab:model} uses three; both realize $L_0=L_1=0$, $L_2=r$, $L_3=1-3r$. The new ingredient is the self-adjacent label $H$, whose weight $h=T^{1/3}$ supplies the triangle moment $T>0$ needed for $u<u_0$.
+In graph language, in direction $0$ the output $\co$ means that the two labels are adjacent in the graph on $\{A,B,H,I\}$ consisting of the edge $AB$ and a loop at $H$; in direction $1$ the output $\cz$ is a single directed pair. At $u=u_0$, $h=0$, and the direction-0 rule agrees with the three-label rule of~\cite[App.~D]{Renou2019}. For direction~1, that appendix uses two labels, whereas Table~\ref{tab:model} uses three; both realize $L_0=L_1=0$, $L_2=r$, $L_3=1-3r$. The new ingredient is the self-adjacent label $H$, whose weight $h=T_0^{1/3}$ supplies the triangle moment $T_0>0$ needed for $u<u_0$.
 
 \subsection*{Exact parameters at the witness}
 At $u=21/\sqrt{562}$ one has $r=121/562$, $uv=231/562$ and
 \[
- T=\frac{3\cdot11^3}{281^3},\qquad h=\frac{11\cdot 3^{1/3}}{281},\qquad
+ T_0=\frac{3\cdot11^3}{281^3},\qquad h=\frac{11\cdot 3^{1/3}}{281},\qquad
  p=\frac{121\,(281-2\cdot3^{2/3})}{4\cdot281^2},\qquad s=\frac{67870}{281\,(281-2\cdot3^{2/3})}.
 \]
 Thus $h,p,s\in K=\mathbb Q(3^{1/3})$, and $a,b\in K(\sqrt{s^2-4p})$, a field of degree $6$ over $\mathbb Q$; $a$ and $b$ are conjugate roots of an irreducible sextic, recorded in \texttt{anc/out/check\_interval\_symbolic.txt}. Numerically
@@ -146,87 +143,351 @@ The response depends on the directions exactly as the quantum outputs $0,2$ do, 
 \]
 \emph{Direction $0$.} We need the direction-$0$ law of the three outputs to be $R_j=S_j-L_j$ for a specified string with $j$ outputs $\co$. Both this target and the model law are exchangeable: the target depends only on $j$, and in the model the three labels are i.i.d.\ and adjacency is symmetric, so permuting the parties permutes the vertices of a triangle with i.i.d.\ labels. An exchangeable law on $\{\cz,\co\}^3$ is determined by the numbers $m_k$, $k=0,\dots,3$, giving the probability that $k$ specified parties all output $\co$ (inclusion--exclusion). For the target,
 \begin{equation}\label{eq:moments}
- m_k=\sum_{j=k}^{3}\binom{3-k}{j-k}(S_j-L_j)=\big(1,\ r,\ 2r^2,\ T\big)_k .
+ m_k=\sum_{j=k}^{3}\binom{3-k}{j-k}(S_j-L_j)=\big(1,\ r,\ 2r^2,\ T_0\big)_k .
 \end{equation}
-Indeed, summing $|\alpha+\beta|^2$ over the free positions, where $\alpha$ and $\beta$ are the amplitudes from $d=000$ and $d=111$, the cross term contains a factor $uv+v(-u)=0$ for each free position; so the quantum sums are $v^{2k}+u^{2k}$ for $k<3$, that is $2,1,r^2+(1-r)^2$, and $(v^3-u^3)^2$ for $k=3$. The direction-$1$ sums are $1,1-r,1-2r,1-3r$. Subtracting gives $1$, $r$, $2r^2$, and $(v^3-u^3)^2-1+3r=3r^2-2(uv)^3=T$, using $u^6+v^6=1-3u^2v^2$.
+Indeed, summing $|\alpha+\beta|^2$ over the free positions, where $\alpha$ and $\beta$ are the amplitudes from $d=000$ and $d=111$, the cross term contains a factor $uv+v(-u)=0$ for each free position; so the quantum sums are $v^{2k}+u^{2k}$ for $k<3$, that is $2,1,r^2+(1-r)^2$, and $(v^3-u^3)^2$ for $k=3$. The direction-$1$ sums are $1,1-r,1-2r,1-3r$. Subtracting gives $1$, $r$, $2r^2$, and $(v^3-u^3)^2-1+3r=3r^2-2(uv)^3=T_0$, using $u^6+v^6=1-3u^2v^2$.
 
 In the model, $m_1$ is the probability of an edge, $m_2$ that of two edges sharing a vertex, and $m_3$ that of a triangle:
 \[
  m_1=2ab+h^2,\qquad m_2=a\,b^2+b\,a^2+h\cdot h^2=ab(a+b)+h^3,\qquad m_3=h^3,
 \]
-where $m_2$ is computed by conditioning on the shared label (the neighbours of $A,B,H,I$ have total weight $b$, $a$, $h$, $0$, respectively), and $m_3=h^3$ because the edge $AB$ lies in no triangle. By~\eqref{eq:params}, $h^3=T$, $2ab+h^2=2p+h^2=r$ and $ab(a+b)+h^3=ps+T=2r^2$. Thus~\eqref{eq:moments} holds, and the model reproduces all $64$ probabilities wherever the weights are a probability distribution.
+where $m_2$ is computed by conditioning on the shared label (the neighbours of $A,B,H,I$ have total weight $b$, $a$, $h$, $0$, respectively), and $m_3=h^3$ because the edge $AB$ lies in no triangle. By~\eqref{eq:params}, $h^3=T_0$, $2ab+h^2=2p+h^2=r$ and $ab(a+b)+h^3=ps+T_0=2r^2$. Thus~\eqref{eq:moments} holds, and the model reproduces all $64$ probabilities wherever the weights are a probability distribution.
 
 \subsection{Admissibility on the interval}
 It remains to show that for $r\in[1-u_0^2,\,121/562]$ the quantities in~\eqref{eq:params} are real and all seven weights are nonnegative. Write
 \[
- T(r)=r^{3/2}\big(3\sqrt r-2(1-r)^{3/2}\big).
+ T_0(r)=r^{3/2}\big(3\sqrt r-2(1-r)^{3/2}\big).
 \]
-The bracket is strictly increasing in $r$. It vanishes at $r_0=1-x_0$: with $x=1-r$, the equation $3\sqrt r=2x^{3/2}$ is equivalent (both sides being nonnegative) to $9(1-x)=4x^3$, that is $g(x)=0$. Hence $T\ge0$ on the interval, $T(r_0)=0$, and $T$ is increasing there, so $0\le T\le T(121/562)=3993/22188041$ and $0\le h\le 0.0565$.
+The bracket is strictly increasing in $r$. It vanishes at $r_{\mathrm{end}}=1-x_0$: with $x=1-r$, the equation $3\sqrt r=2x^{3/2}$ is equivalent (both sides being nonnegative) to $9(1-x)=4x^3$, that is $g(x)=0$. Hence $T_0\ge0$ on the interval, $T_0(r_{\mathrm{end}})=0$, and $T_0$ is increasing there, so $0\le T_0\le T_0(121/562)=3993/22188041$ and $0\le h\le 0.0565$.
 
 Since $g(0.785)<0<g(0.7851)$, the interval is contained in $[0.2149,\,0.2154]$. On it, by monotonicity in each variable,
 \[
 \begin{aligned}
  p&\in\big[\tfrac12(0.2149-0.0565^2),\ \tfrac12\,0.2154\big]\subset[0.10585,\,0.10770],\\
- s&\in\Big[\tfrac{2\cdot0.2149^2-T(121/562)}{0.1077},\ \tfrac{2\cdot0.2154^2}{0.10585}\Big]\subset[0.8559,\,0.8767],
+ s&\in\Big[\tfrac{2\cdot0.2149^2-T_0(121/562)}{0.1077},\ \tfrac{2\cdot0.2154^2}{0.10585}\Big]\subset[0.8559,\,0.8767],
 \end{aligned}
 \]
-so $s^2-4p\ge0.30>0$, the numbers $a,b$ are real and positive (they are the roots of $z^2-sz+p$ with $s,p>0$), $1-a-b-h=1-s-h\ge0.066>0$, and $\tfrac12-2r\ge0.069>0$. At $r=r_0$ the label $H$ has weight $0$ and may be dropped. This proves Theorem~\ref{thm:main}.
+so $s^2-4p\ge0.30>0$, the numbers $a,b$ are real and positive (they are the roots of $z^2-sz+p$ with $s,p>0$), $1-a-b-h=1-s-h\ge0.066>0$, and $\tfrac12-2r\ge0.069>0$. At $r=r_{\mathrm{end}}$ the label $H$ has weight $0$ and may be dropped. This proves Theorem~\ref{thm:main}.
 
 \begin{remark}
-Beyond $u_0$ the construction stops because $T<0$. In the other direction the same formulas remain admissible somewhat below $21/\sqrt{562}$; numerically the weight of $I$ reaches zero near $u\approx0.885037$. We do not use this.
+Beyond $u_0$ the construction stops because $T_0<0$. In the other direction the same formulas remain admissible somewhat below $21/\sqrt{562}$; numerically the weight of $I$ reaches zero near $u\approx0.885037$. We do not use this.
 \end{remark}
 
 \section{Exact verification}\label{sec:verify}
 
-The ancillary directory \texttt{anc/} contains three programs, written for this note and independent of the programs in our working record. They run in under two seconds in total (Python~3.12, SymPy~1.14.0, mpmath~1.3.0); \texttt{run\_all.sh} checks the SHA-256 sums of all files, runs the programs and compares their outputs with the recorded ones.
+The three original verification programs are included in \texttt{anc/v1/}. They check the field identities at the original witness and the interval proof independently of the new constructions.
 
 \begin{enumerate}
 \item \texttt{check\_witness\_field.py} uses only Python's exact rationals. It computes the Born probabilities at $u=21/\sqrt{562}$ by contracting the eight amplitudes in $\mathbb Q(\sqrt{562})$; all $64$ are rational, $20$ are nonzero, and they sum to $1$. It builds $K=\mathbb Q(c)$, $c^3=3$, and $L=K(w)$, $w^2=s^2-4p$, with explicit arithmetic, and computes all $64$ model probabilities by enumerating the $7^3=343$ hidden triples. All $64$ differences are zero as elements of $L$. Since $c\mapsto3^{1/3}$, $w\mapsto\sqrt{s^2-4p}$ defines a ring homomorphism to $\mathbb R$, the real probabilities agree. The signs $h,p,s,s^2-4p,1-s-h>0$ are proved by rational interval arithmetic for $3^{1/3}$. The program repeats the comparison with the reversed qubit order and mirrored model, and confirms that two altered response tables are rejected (in $11$ and $13$ cells).
-\item \texttt{check\_interval\_symbolic.py} proves the identity for all $u$ at once. In $\mathbb Q[a,b,h,u,v]$ let $I$ be the ideal generated by $u^2+v^2-1$, $h^3-3v^4+2u^3v^3$, $2ab+h^2-v^2$ and $ab(a+b)+h^3-2v^4$. For every one of the $64$ outputs, the model probability minus the Born probability, both as polynomials, reduces to zero modulo a Gr\"obner basis of $I$ (and $1\notin I$). The program also checks the rational bounds of the admissibility argument, the facts $g(441/562)<0$ and $441/562>1/2$, the closed forms of $p$ and $s$, the minimal polynomials, and the statement of Remark~\ref{rem:formula}.
-\item \texttt{check\_numeric\_crosscheck.py} is a sanity check, not part of the proof: with $60$-digit arithmetic it builds the six-qubit state vector and the product projectors directly and compares with the model at $u_0$, at the midpoint, and at the witness (differences below $10^{-61}$), and confirms $T<0$ just above $u_0$.
+\item \texttt{check\_interval\_symbolic.py} proves the identity for all $u$ at once. In $\mathbb Q[a,b,h,u,v]$ let $I$ be the ideal generated by $u^2+v^2-1$, $h^3-3v^4+2u^3v^3$, $2ab+h^2-v^2$ and $ab(a+b)+h^3-2v^4$. For every one of the $64$ outputs, the model probability minus the Born probability, both as polynomials, reduces to zero modulo a Gr\"obner basis of $I$ (and $1\notin I$). The program also checks the rational bounds of the admissibility argument, the facts $g(441/562)<0$ and $441/562>1/2$, the closed forms of $p$ and $s$, the minimal polynomials, and the radical expression for $x_0$ in Section~1.2.
+\item \texttt{check\_numeric\_crosscheck.py} is a sanity check, not part of the proof: with $60$-digit arithmetic it builds the six-qubit state vector and the product projectors directly and compares with the model at $u_0$, at the midpoint, and at the witness (differences below $10^{-61}$), and confirms $T_0<0$ just above $u_0$.
 \end{enumerate}
 
-During its development the construction was also checked with separate programs, which are not part of \texttt{anc/}.
+\section{Locality through the algebraic endpoint}\label{sec:local-extension}
 
-\section{What remains open}\label{sec:open}
+Let \(q=r(1-r)\), \(h_\nu=2\nu q^{3/2}\), \(s_\nu=q-h_\nu\), and \(H_\nu=3r^2-h_\nu\). Write \(P_{r,\nu}\) for the law obtained by multiplying the interference term in~\eqref{eq:Sj} by \(\nu\in[0,1]\). All two-party marginals are independent of \(\nu\). Independent dephasing of the three source states gives this family, with \(\nu\) the product of their real nonnegative retained coherences~\cite{Boreiri}. Thus \(P_{r,1}=P_{\sqrt{1-r}}\).
 
-Table~\ref{tab:status} summarises the status of $P_u$ on $(1/\sqrt2,1)$. Only the row $[21/\sqrt{562},u_0]$ is a claim of this note (Theorem~\ref{thm:main}); the rows marked ``unverified record'' are computer-assisted results from our working record and are not verified in this note. They were checked by exact replays and by AI referees, but not by human referees, and their certificates are not part of \texttt{anc/}. We list them to indicate where the transition can be.
+\begin{lemma}[Matching the token directions]\label{lem:matching}
+Use rare indicators for \(\co\) in direction 0 and \(\cz\) in direction 1. For two binary triangle laws with all their means equal to \(r\), write \(J^e_{ij}\) and \(T_e\) for the pair and triple rare intersections in direction \(e\). The fair-flag model gives \(P_{r,\nu}\) exactly if
+\begin{equation}\label{eq:match}
+ J^0_{ij}+J^1_{ij}=2r^2\quad (i<j),\qquad
+ T_0+\sum_{i<j} J^1_{ij}-T_1=H_\nu.
+\end{equation}
+Every triangle-local realization of \(P_{r,\nu}\) yields such a pair. In particular its direction-1 law satisfies
+\begin{equation}\label{eq:caps}
+ E A_i=r,\qquad d_i\le s_\nu,\qquad
+ k:=\sum_i d_i+2n\le H_\nu,
+\end{equation}
+where \(d_i\) is the probability of exactly the two rare outcomes other than \(i\) and \(n\) is the triple-rare probability.
+\end{lemma}
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}llp{0.42\textwidth}@{}}
+\begin{proof}
+By the rigidity of token counting proved in~\cite{Renou2019} (see also~\cite{RenouBeigi,PGR}), every triangle-local model of the coarse law has fair direction flags determined by the source values. Conditional on a specified flag history the sources remain independent. Each fine party sees the same pair of conditional sources in its homogeneous history and the mixed history obtained by flipping the remote flag. The mixed histories therefore calibrate every rare mean to \(r\). Summing the all-fine cells over a free position cancels the interference. Summing over the outcomes \(\co\) at both ends of a specified pair gives \(J^0_{ij}+1-2r+J^1_{ij}=r^2+(1-r)^2\). The all-\(\co\) cell gives the triple identity. Inclusion--exclusion recovers the eight labelled all-fine cells. Conversely, selecting the two conditional payload laws by independent fair flags and applying the coarse responses of Table~\ref{tab:model} gives the required lift. Under~\eqref{eq:match}, direction 0 has exactly-one-rare cells \(s_\nu-d_i\) and all-rare cell \(H_\nu-k\). Nonnegativity gives~\eqref{eq:caps}.
+\end{proof}
+
+We call a law \emph{ordinary} if it is triangle-local as in~\eqref{eq:local}. A \emph{raw source state} is a supported value of a full source, including its direction flag. A \emph{sector} is the binary triangle conditioned on all flags agreeing on a particular direction. The \emph{negative table} is the direction-1 sector. Its \emph{budget} is \(k\) in~\eqref{eq:caps}, the sum of the three pair-only masses plus twice the triple mass. In a mask construction, the \emph{anchor} is the station at which the two explicit source alphabets meet. The opposite source selects the response masks at the other two stations.
+
+Put \(z=v/u\) and \(r(z)=z^2/(1+z^2)\). The following specification uses rational functions of \(z,a\), since \(\sqrt q=z/(1+z^2)\). Take \(\nu=1\) and define
+\begin{equation}\label{eq:local-star}
+\begin{gathered}
+ b=(r-a^2)/(2a),\quad c=1-a-b,\quad w=(H_1-3s_1)/(2r),\\
+ \ell=[s_1+(r-(a+b)^2)w]/c^2,\quad p=(1-\ell-w)/2,\quad
+ t=s_1/(abp),\\
+ G(z,a)=pt(1-a)+c\ell+(a+b)w-r .
+\end{gathered}
+\end{equation}
+Let \((z_*,a_*)\) solve \(G=0,\ t=1\) with \(0.64493974881247<z_*<0.64493974881254\) and \(0.4585870<a_*<0.4585877\). Set \(r_*=r(z_*)\) and \(u_*=\sqrt{1-r_*}\).
+
+\begin{theorem}\label{thm:local-extension}
+The pure law \(P_u\) is triangle-local for every \(u\in[u_*,u_0]\). At \(u_*\) the model has independent raw source sizes \((5,5,6)\) and deterministic responses. The exact endpoint satisfies \(r_*=0.293759016025180684689\ldots\) and \(0.84038145146999723<u_*<0.84038145146999724\).
+\end{theorem}
+
+\begin{proof}
+At the endpoint and just below it in \(r\), direction 1 uses two independent ternary labels \(H,M,L\), of masses \(a,b,c\). Their common party declares rare on \(HH,HM,MH\). The opposite source chooses a pair of response masks \((f,0),(0,f),(L,L),(HM,HM)\) with masses \(p,p,\ell,w\). Here \(L\) and \(HM\) denote membership tests and \(f\) is a private Bernoulli response of probability \(t\) on \(M,L\) and zero on \(H\). The anchor mean is \(a^2+2ab=r\). The other means equal \(r\) by \(G=0\). The three pair-only masses are \(abpt,abpt,c^2\ell+((a+b)^2-r)w\), all equal to \(s_1\). The triple mass is \(rw\), so \(k=H_1\). The direction-0 companion is XOR on incident independent Bernoulli labels of bias \((1-\sqrt{1-2r})/2\). Its means, pairs and triple are \(r,r/2,0\), which satisfy~\eqref{eq:match} together with the direction-1 pairs \(s_1+rw=2r^2-r/2\).
+
+On \(0.644939739\le z\le0.644939750\), the exact interval checker proves opposite signs of \(G\) at the two specified \(a\)-bounds, strict positivity of \(G_a\) and of the weights, and \(t>0\). On the unique zero curve, \(dt/dz=t_z-t_aG_z/G_a>0\). Opposite signs of \(t-1\) at the isolating \(z\)-bounds prove existence and uniqueness of the crossing. This gives \([r(0.644939739),r_*]\), including \(t=1\) at the endpoint.
+
+Three constructions give continuous coverage back to the original interval.
+
+\begin{itemize}
+\item For \(1-u_0^2\le r\le\beta\), use the strict order on two iid labels of masses \((1\pm\sqrt{1-4r})/2\) in direction 1 when \(r\le1/4\). For \(r\ge1/4\), use three labels with ordered masses \((a,a,1-2a)\), \(a=(1+\sqrt{1-3r})/3\). The pair-rare intersection is \(B=a^2(1-2a)\) in the three-label case and \(B=0\) in the two-label case. The triple-rare intersection vanishes. In direction 0 declare rare on distinct active labels, with one further isolated label. The three active masses are roots of
+\[
+ X^3-SX^2+(r/2)X-(H_1-3B)/6,\qquad S=1-(s_1-B)/r .
+\]
+The sums and products of the roots give~\eqref{eq:match}. The endpoint \(\beta\) is the unique solution of \(B=s_1\) in \([1/4,1/3]\), isolated by \(0.28986818841090<\beta<0.28986818841092\).
+
+Put \(C_r=H_1-3B\). Up to \(r=1/4\), \(B=0\) and \(C_r'=6r-3(1-2r)\sqrt q>0\), using \(r>0.214\) and \(\sqrt q\le1/2\). At \(r=1-u_0^2\), \(C_r=0\) by~\eqref{eq:cubic}. On \([1/4,0.29]\) the three-label branch has \(B'=a\). There \(C_r'=6r-3(1-2r)\sqrt q-3a<0\), using \(r\le0.29\), \(1-2r\ge0.42\), \(\sqrt q>0.43\), and \(a>0.45\). Thus \(C_r\ge C_{0.29}>0.008\) on the upper branch used here.
+
+On either branch, \(S=r+2\sqrt r(1-r)^{3/2}+B/r\), with \((B/r)'=0\) on the lower branch and \((B/r)'=(a^2-a^3)/r^2\ge0\) on the upper branch. Hence \(S'\ge1-(4r-1)\sqrt{(1-r)/r}>0\). On the upper branch the subtracted product is at most \(0.16\cdot 2\). Also \(s_1-B>0\) up to \(1/4\), and on \([1/4,1/3]\) it decreases because its derivative is \((1-2r)(1-3\sqrt q)-a<0\). It follows from \(B=s_1\) at \(\beta\) that \(S\le1\) through \(\beta\).
+
+The rational checker \texttt{round2\_bounds.py} uses these monotonicities to evaluate endpoint bounds on \(S\) and \(C_r\) for the four subintervals cut at \(0.24,0.25,0.26\), with the outer bounds \(S>0.85\) and \(C_r<0.0252\). Substitution gives a positive cubic value at \(1/12\) and a negative one at \(1/4\). The nonpositive value at zero and the positive leading coefficient then give three nonnegative roots.
+\item For \(14493/50000\le r\le47/160\), use the direction-0 XOR and ternary anchor above, now with \(a=2r-13/100\) and \(b=(r-a^2)/(2a),\ c=1-a-b\). Put \(m=2r^2-r/2\), \(w=(3m-H_1)/r\), \(y=(m-rw)/(ab)\), \(\ell=[m-(a+b)^2w]/c^2\), and \(x=[r-c\ell-(b+c)y-(a+b)w]/c\). The opposite source assigns mass \(x\) each to the two one-sided \(L\) masks, \(y\) each to the two one-sided \(ML\) masks, \(\ell\) to \((L,L)\), \(w\) to \((HM,HM)\), and the remainder to \((0,0)\). This gives means \(r\), pairs \(m\) and triple \(rw\) in direction 1. The probability bounds are certified on 1,349 closed rational cells.
+\item For \(47/160\le r\le29375901/10^8\), use \(a=45857/10^5+(8/5)(r-47/160)\) and the preceding definitions of \(b,c,m,w,y,\ell\). Replace the one-sided masks by \((f,0),(0,f)\) of common mass \(p=(1-\ell-w)/2\). The probabilities of \(f\) on \((H,M,L)\) are \(0,y/p,[r-(a+b)w-c\ell-by]/(cp)\). The means and intersections are as in the preceding case. The certificate verifies positive masses and admissible private probabilities on 468 closed rational cells.
+\end{itemize}
+The joins are \(14493/50000<\beta\) and \(r(0.644939739)<29375901/10^8\), with intermediate intervals sharing \(47/160\). The original model covers \([1-u_0^2,121/562]\) as before. At the algebraic endpoint each raw source has two direction-0 labels and either three or four direction-1 labels. Rational comparisons on the zero curve give the stated decimal enclosure.
+\end{proof}
+
+\section{Unrestricted nonlocality below the open window}\label{sec:nonlocal}
+
+Let
+\begin{equation}\label{eq:hat}
+\begin{gathered}
+ R=\frac{1031144795209}{3472551045209},\quad Y=1-2R,\quad
+ C_{\rm tr}=\frac{1-2Y}{Y},\quad \nu_H=\frac{199999999}{200000000},\\
+ Q(x)=(1-x^2)^{3/2},\qquad
+ U(r)=\nu_H Q(Y)+C_{\rm tr}(x-Y)(x+\sqrt{Yx}+Y),\quad x=1-2r .
+\end{gathered}
+\end{equation}
+Let \(\widehat r_{25}\) be the unique solution of \(Q(1-2r)=U(r)\) in \([16641/56641,R]\) and set \(u_N=\sqrt{1-\widehat r_{25}}\).
+
+\begin{theorem}\label{thm:nonlocal}
+The pure law \(P_u\) is triangle-nonlocal for every \(1/\sqrt2<u\le u_N\), with arbitrary independent source spaces and arbitrary stochastic stations in~\eqref{eq:local}. In addition, \(P_{r,\nu}\) is nonlocal whenever \(16641/56641\le r\le R\) and \(\nu Q(1-2r)\ge U(r)\). The exact crossing satisfies
+\[
+\begin{gathered}
+  \widehat r_{25}=0.29694157921175773502424854\ldots,\\
+  0.83848579045100237<u_N<0.83848579045100238 .
+\end{gathered}
+\]
+\end{theorem}
+
+\subsection{Overlap with the published range}
+For local binary signs \(A,B,C_1\) in a triangle let \(\epsilon=\Pr(ABC_1=1)\). Then \(\min(EA,EB,EC_1)\le4\epsilon\). Absorb independent private coins into source variables and fix a value of the source shared by \(A,B\) whose conditional error is \(\epsilon_*\le\epsilon\). Call the two resulting sign functions \(V,W\). Then \(C_1=-VW\) except on mass \(\epsilon_*\). Given that shared source, \(AV\) and \(BW\) are independent, with biases \(b,c\), and they differ on mass at most \(\epsilon+\epsilon_*\) before conditioning. Let \(g\) be the bias of larger absolute value, so \(bg,cg\ge bc\). Replacing \(A,B,C_1\) by \(Vg,Wg,-VW\) changes the three means by at most \(4\epsilon,4\epsilon,2\epsilon\), respectively, using \(1-E[bc]=2\Pr(AV\ne BW)\). The three replacement means have product \(-(EV\,EW\,Eg)^2\), proving the bound.
+
+In direction 1 the rare sign \((-1)^{\mathrm{bit}}\) has each mean \(x=1-2r\). Summing the all-fine pure cells with an odd number of \(\co\)'s bounds its even-parity error by \(1-Q(x)\). Thus \(x\le4[1-(1-x^2)^{3/2}]<6x^2\) for \(0<x<1\), excluding \(1/\sqrt2<u\le\sqrt{7/12}\). This interval overlaps the published inflation range \([0.7504,0.8101]\) of~\cite{PGR}.
+
+\subsection{From the published range to the transport anchor}
+The certificates in Table~\ref{tab:bridge} join the published range to \(r=R\). The weighted-count row uses \(r\). The other rows use \(z=v/u\), which increases strictly with \(r\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}ll@{}}
 \toprule
-Range of $u$ & Status & Source\\
+Parameter range & Certificate method\\
 \midrule
-$(1/\sqrt2,\ \sqrt{7/12}\,]\approx(0.7071,\,0.7638]$ & nonlocal & unverified record claim: analytic, via the token-conditioned reduction of~\cite{PGR} and an elementary binary-triangle bound (up to $\sqrt{113/200}\approx0.7517$ also reported in our working record)\\
-$[0.7504,\ 0.8101]$ & nonlocal & \cite{PGR}, inflation\\
-$(0.8101,\ 0.8384857904]$ & nonlocal & unverified record claim: rational inflation-type certificates\\
-$(0.8384857904,\ 0.8403814515)$ & \textbf{open} & ---\\
-$[0.8403814515,\ 21/\sqrt{562})$ & local & unverified record claim: explicit finite models (up to $7$ states)\\
-$[21/\sqrt{562},\ u_0]$ & local & Theorem~\ref{thm:main}\\
-$(u_0,\ 1)$ & nonlocal & \cite[Theorem~1]{Renou2019}, token counting\\
+\(r\in[1521/5000,43/125]\) & Weighted binary triangle counts\\
+\(z\in[16509/25000,66123/100000]\) & Coupled two-copy inflation\\
+\(z\in[649999/10^6,16509/25000]\) & Single-direction \((2,2,3)\) inflation\\
+\(z\in[129999/200000,649999/10^6]\) & Four-column extension\\
+\(z\in[6499/10000,129999/200000]\) & Two slack branches\\
+\(z\in[64989/100000,6499/10000]\) & Interpolated slack-branch duals\\
+\(z\in[1015453/1562500,64989/100000]\) & Private bit calibration to the preceding slab\\
 \bottomrule
 \end{tabular}
-\caption{Status of the RGB4 distribution. In $r=1-u^2$ the open window is $0.293759016\ldots<r<0.296941579\ldots$. Decimal endpoints round the reported nonlocal and local ranges inward, and consequently round the displayed unclassified window outward.}\label{tab:status}
+\caption{The certificate chain. Every interval is closed. The final row holds for all \(\nu_H\le\nu\le1\).}\label{tab:bridge}
 \end{table}
 
-In terms of $r$, the working record reports locality through $r_*=0.2937590160251806\ldots$ from below and nonlocality from $\hat r=0.2969415792117577\ldots$ upward. Conditional on the reported interval claims, the intervening open interval $r_*<r<\hat r$, of width about $3.2\times10^{-3}$, remains unclassified. These claims do not imply that a transition lies strictly inside that open interval: a boundary could occur at the reported local endpoint $r_*$. We do not know whether the local set in $1/\sqrt2<u\le u_0$ is a single interval.
+For the weighted count bound write \(M_e\) for the probability of at least two rares in direction \(e\). Equation~\eqref{eq:match} gives \(M_0-M_1=4q^{3/2}\) at purity and \(M_1+T_1\le H_1\). As \(2M_0\le3r\), a necessary upper bound on \(\alpha M_1+\gamma T_1\), for \(\alpha\ge\gamma\ge0\), is
+\[
+ (\alpha-\gamma)(3r/2-4q^{3/2})+\gamma H_1 .
+\]
+First make all responses deterministic by attaching each station's independent private seed to one of its incident sources. The other endpoint ignores that seed and the enlarged sources remain independent. For finite source laws, choose two sources meeting at an anchor station and vary their weights in succession. When varying one source, fix the other two laws and all responses. Both incident means and the score are linear in the varying weights, and the third mean is independent of them. Minimize the score over the nonnegative weights with normalization and the two incident means fixed. An extreme-point minimizer uses at most three marks because there are at most three independent equalities. Each compression therefore preserves all three means and can only lower the score.
 
-We regard the following as the natural question.
+The opposite source now selects two response masks on the compressed alphabets. Duplicate rows or columns in the anchor table may be merged. The anchor response only uses the merged class. For the other station incident to that source, average its response over the old labels with their conditional weights in the class, for each value of the opposite source. This preserves the full binary law since the other sources are independent of the merged label. If rows and columns are both merged, the old labels are conditionally independent given their respective classes. The opposite source can implement the averaged kernels by mixing pairs of deterministic masks, using independent private draws to sample each mask's entries.
 
-\medskip\noindent\textbf{Open problem.} Determine the set of $u\in(1/\sqrt2,u_0]$ for which $P_u$ is triangle-local. In particular, is this set an interval $[u_c,u_0]$, and what is $u_c$?
+For arbitrary source spaces, sample each enlarged source independently and take products of the empirical laws. For each of the three bounded mean functions and the bounded score function, the product empirical average has the correct expectation and variance tending to zero. In the double sum for the variance, terms with disjoint sample indices in all three sources are independent and the fraction of terms sharing an index tends to zero. Thus there is a sequence of finite laws with all four statistics converging to the target ones. Compress each finite law at its own means. The padded anchor tables and pairs of masks belong to finite sets, and their probability vectors lie in compact simplices. A convergent subsequence gives a compressed law with the exact target means and score at most the original one.
 
-\medskip
-Theorem~\ref{thm:main} also shows that the local point $u_0$ is not isolated: locality persists on an interval below the token-counting threshold.
+Row and column permutations and transposition reduce the padded \(3\times3\) binary anchor tables to 26 classes. For each representative the integer checker covers the simplex faces obtained by keeping one label for each distinct row and column. Its closed cells separate every anchor class from a rational upper chord of the preceding convex bound. The endpoint \(43/125\) overlaps the published range in \(r\).
+
+The inflation rows use independently copied source variables and fresh private coins on distinct response edges~\cite{Inflation}. Appendix~\ref{app:inflation} specifies the copies, constraints and certificate data for each row. A common random permutation of source classes can be applied to the candidate arrays. Disjoint-parent constraints are established conditional on that permutation before averaging. For example, for the coupled two-copy rows let \(p_e(i)\) be a sector word mass before averaging, \(\mu_e=E p_e\), and \(D_e=E(p_ep_e^{\mathsf T})\). Writing \(S_i\) for the eightfold Born mass of word \(i\), \(p_0(i)+p_1(\bar i)=S_i\) gives
+\[
+ D_1(\bar i,\bar j)-D_0(i,j)
+   =S_i S_j-S_i\mu_0(j)-S_j\mu_0(i),\qquad
+ D_0(i,j)\le S_i\mu_0(j).
+\]
+Branching on the direction-0 triple mass yields the extension to \(z=16509/25000\). In one direction, a calibrated response edge and a disjoint indicator \(F\) satisfy \(E[(A-r)1_F]=0\). The four caps in~\eqref{eq:caps} give analogous inequalities on a rooted triangle times a parent-disjoint flag. Since \(M_1=\sum_i d_i+n\) and \(k=\sum_i d_i+2n\), the total slack is
+\[
+ H_1+3s_1-2M_1=\sum_i(s_1-d_i)+(H_1-k).
+\]
+The slack-branch rows take lower or upper bounds on this sum. A parent-disjoint flag multiplies the corresponding nonnegative branch slack by the probability of the flag, conditional on the permutation. The sum is permutation invariant. In a reflection cut the two wings are conditionally iid given their shared sources, the permutation and the base private outcomes. For a flag \(F\) on the base, the corresponding Gram row has expectation \(E[1_F E(g\mid\mathrm{base})^2]\ge0\).
+
+The inflation LP duals supply signed weights for equalities and nonnegative weights for cap and Gram rows. Gram matrices are expressed using outer products of integer vectors. The four-column certificate sums the scores on the four three-column restrictions. Reconstructing the dual scores on the enumerated assignments, clearing positive denominators, and checking exact interval bounds proves strict separation over the closed intervals. The interpolated branch replay certifies \(30{,}352\) strict signs. Its normalized branch margins \(m\) and bounds \((A,B)\) for the cap and budget coefficients are
+\[
+ (274455,530269901754,78952495245),\qquad
+ (25962,431565602316,108143898066).
+\]
+For a calibrated direction-1 law, excesses \(c=\max_i(d_i-s_1)_+\) and \(e=(k-H_1)_+\) can reduce the nonnegative expected score by at most \(Ac+Be\), evaluated at the chosen angle.
+
+For the anchor row let \(R'=r(64989/100000)\). In the direction-1 candidate at \(r\), independently promote each zero to one with probability \(\eta=(R'-r)/(1-r)\), and write \(\lambda=1-\eta\). The calibrated output has
+\[
+ d_i'=\lambda^2d_i+\lambda\eta(2r-k)+\lambda\eta^2(1-3r+k),
+ \qquad k'=3R'-1+\lambda^3(1-3r+k).
+\]
+For \(\nu\ge\nu_H\), insert the least-visibility caps from~\eqref{eq:caps} and split the permissible \(k\) at \(3/50\). Exact rational bounds for \(c',e'\) at \(R'\) give \(m>Ac'+Be'\) in both branches. There are 208 positive Bernstein controls and a separate rational subdivision replay. Thus \(P_{R,\nu}\) is nonlocal for \(\nu\ge\nu_H\).
+
+\subsection{Transport with direction-dependent edge randomness}
+Suppose an ordinary input has \(r\le R\) in the range of~\eqref{eq:hat}. The physical fine signs are \(D(-1)^{\mathrm{bit}}\) in direction \(D=\pm1\), with signed biases \(D x_i\), initially \(x_i=x\). For homogeneous histories the direction-averaged pair moments are \(x_i x_j\), and the averaged triple is \(K=\nu Q(x)\). Process the edges once each, in the order \(BC,CA,AB\), using independent shared seeds. Put \(\lambda_{\rm tr}=\sqrt{Y/x}\). On an edge \(BC\) with current \(p=x_Bx_C\), let \(p_-\) be the conditional sign-pair moment in direction \(-1\). In direction \(+1\) use a common keep/invert sign with mean \(\lambda_{\rm tr}\). In direction \(-1\), reset the two signs to a random opposite pair with probability \(\beta_{\rm reset}=2(1-\lambda_{\rm tr}^2)p/(1+p_-)\), keep both with probability \((1-\beta_{\rm reset}+\lambda_{\rm tr})/2\), and invert both with probability \((1-\beta_{\rm reset}-\lambda_{\rm tr})/2\). Only fine outputs change. The probabilities are nonnegative since \(1+p_-\ge x_B+x_C\ge2Y>4(1-2\cdot16641/56641)^2\ge2(1+\lambda_{\rm tr})p\).
+
+The two biases on the edge acquire factor \(\lambda_{\rm tr}\), while the treated average pair drops by \((1-\lambda_{\rm tr}^2)p\). Other pair moments acquire the single factor \(\lambda_{\rm tr}\) at the treated endpoint. Mixed histories have the corresponding new fine means, as the instructions depend only on the incident shared flag. Direct conditioning on the reset gives the exact triple loss
+\[
+ (1-\lambda_{\rm tr}^2)p\,E_-[S_A\mid S_B=S_C],
+\]
+where \(S_i\) is the physical sign. The conditional mean is at most \(C_{\rm tr}\). In the ratio the numerator \(E_-[S_AS_BS_C]-x_A\) is at most \(2-4Y\) by the union bound on direction-1 rare outputs, and the denominator \(1+p_-\) is at least \(2Y\). The successive values of \(p\) are \(x^2,\lambda_{\rm tr}x^2,\lambda_{\rm tr}^2x^2\). Thus the total loss is at most \(C_{\rm tr}(x-Y)(x+\sqrt{Yx}+Y)\), and the final biases all equal \(Y\).
+
+At fixed calibrated biases, private redraw toward independent signs with their direction-specific means preserves pair matching. At complete redraw the averaged triple is zero. Continuity in the redraw probability reaches every triple coefficient between zero and the transported coefficient. If the input coefficient satisfied \(K\ge U(r)\), this would give an ordinary model at \(R,\nu_H\), contradicting the anchor certificate. Hence the bound on ordinary inputs is strict. On this interval \(Q(1-2r)\) is strictly increasing and \(U(r)\) strictly decreasing. Rational radical enclosures give opposite signs at consecutive \(10^{-55}\)-grid endpoints. This proves the unique crossing, its closed exclusion and Theorem~\ref{thm:nonlocal}.
+
+The coarser cap \(\nu_HQ(Y)+3C_{\rm tr}x(x-Y)\) used in \texttt{round25\_bounds.py} has its own crossing at \(r=0.296941579211757736095\ldots\). The value \(\widehat r_{25}=0.296941579211757735024\ldots\) in Theorem~\ref{thm:nonlocal} is the crossing of the sharper \(U(r)\) in~\eqref{eq:hat}.
+
+\section{Source support and visibility}\label{sec:dimension}
+
+Write \(r_0=16641/56641\) and define the parameter strip \(\mathcal S=[47/160,149/500]\times[999/1000,1]\) in \((r,\nu)\). Conditional source state counts refer to one flag.
+
+\begin{theorem}[Reduction to one binary direction]\label{thm:completion}
+On \(\mathcal S\), \(P_{r,\nu}\) is triangle-local if and only if there exists an ordinary binary triangle law of means \(r\) satisfying the four caps in~\eqref{eq:caps}. Every matching, nonnegative direction-0 table on \(\mathcal S\) has a deterministic realization using at most four conditional states per source, even for asymmetric tables.
+\end{theorem}
+
+\begin{proof}
+Let \(D_s=\sum_i d_i\). The singleton-only masses in direction 0 are \(v_i=s_\nu-d_i\) and its triple is \(w=H_\nu-D_s-2n\). Its empty mass is \(1-3r+3r^2+h_\nu-n\) and its doubleton missing \(i\) has mass \(h_\nu-r^2+D_s-d_i+n\). The last two are positive on \(\mathcal S\). Hence the caps give a normalized matching table.
+
+For completeness, set \(t_i=1-v_i/r\), \(\tau=\prod_i t_i\). Independently activating each source with probability \(t_i\), and declaring a station common if either incident edge is inactive, produces the prescribed singleton-only masses provided the active table has no singleton-only cells. The base means are \(p_i=r/(t_jt_k)\) for \(\{i,j,k\}=\{1,2,3\}\), and its triple must be \(w/\tau\). Its doubleton masses are \((p_j+p_k-p_i-w/\tau)/2\), which are positive by \(0.29\le p_i\le0.35\), \(w\le H_\nu\) and \(\tau\ge0.93^3\). Its empty mass therefore equals \(1-\sum_i p_i/2+w/(2\tau)\), and \(p_i\in[0.29,0.35]\).
+
+For these means a no-singleton table is ordinary whenever its empty mass lies between \(1-\sum_i p_i/2\) and the Finner bound \(\sqrt{\prod_i(1-p_i)}\)~\cite{Finner,FinnerNetwork}. One construction starts with binary colors, using source biases \(\sqrt{(1-2p_j)(1-2p_k)/(1-2p_i)}\), and outputs one for unequal colors. Let \(b_i\) be the smaller of the two color masses. Vary the smaller mass to \(y b_i\), \(0\le y\le1\), let \(D_i=1-p_i-y^2 b_jb_k\), and use larger-color mass \(\sqrt{D_jD_k/D_i}\) on source \(i\). Put the remainder on a source-specific color. The larger-color mass plus \(y b_i\) is at most one. Indeed the larger-color mass exceeds \(2\max_j b_j\) by the mean bounds, and differentiation gives a nonnegative derivative of the sum, which equals one at \(y=1\). The station rule outputs one for unequal colors. The pairwise color agreement stays \(1-p_i\) and the empty mass ranges continuously between the endpoints. Inactive sources add a fourth state. This realizes the table as soon as the Finner bound holds for the base means and triple.
+
+Here the required inequality follows from
+\[
+ \sqrt{\prod_i(t_jt_k-r)}
+ \ \ge\ \tau-r\sum_i t_i+h_\nu+3r^2,
+\]
+where the product is over the three opposite pairs. This bound uses \(w\le H_\nu-3s_\nu+\sum_i v_i\). The left side minus the right side is increasing in each \(t_i\), by the arithmetic--geometric mean inequality on its two differentiated factors. Using \(t_i\ge L=r+h_\nu/r\) reduces it to \((L^2-r)^{3/2}-L^3+2rL-2r^2>0\). Exact rational corner bounds and 175 positive Bernstein controls certify this sign on \(\mathcal S\). The independent fair-flag lift of Lemma~\ref{lem:matching} completes the construction.
+\end{proof}
+
+\begin{theorem}[Source support]\label{thm:dimensions}
+On \(\mathcal S\) every ordinary realization needs at least five raw states on each source, allowing arbitrary stochastic stations. This is attained on any designated source at pure \(r_*\) and at \(r_0\) for \(0.999\le\nu\le0.99989\). On \(r_0\le r\le149/500,\ 0.99999\le\nu\le1\), deterministic full stations require at least six raw states on each of at least two sources. Throughout the open pure window \(r_*<r<\widehat r_{25}\), iid raw sources with a common deterministic rule require at least eight states per source.
+\end{theorem}
+
+For the five-state bound, the paired conditional responses to each value of a binary shared source reduce the two other sources to independent two-bit potential-response strings. The opposite station is a stochastic acceptance rule on those strings. For fixed string weights on one side, the output cells lie in the convex hull obtained by choosing one string and a deterministic acceptance mask. Splitting the free weight domain into closed cells and certifying separating score coefficients by integers gives total-variation distances greater than \(1/10000\) (13,756 leaves) and, in the stronger strip certificate, \(1/5000\) (39,936 signs). The comparison means in these bounds may drift. In an ordinary matched direction-1 model the mass outside any two atoms therefore exceeds \(1/5000\), since coalescing the other mass into one of those atoms changes the table by at most that mass. A direction-0 adjacent pair has covariance \(r^2-d_i-n\ge r^2-(H_\nu+s_\nu)/2>0\), so the shared source has at least two conditional states in that direction. Since the flags have disjoint supports the bounds add. Earlier integer certificates also give five raw states for pure \(47/160\le r\le1521/5000\), and a sector TV margin \(1/30000\) on \(47/160\le r\le0.304,\ 2(1-\nu)q^{3/2}\le10^{-4}\). The five-state examples are Theorem~\ref{thm:local-extension} and the visibility witness below, with cyclic relabelling and independent private redraw for the noisy interval.
+
+For the six-state bound, fix a Boolean \(3\times3\) station mask and the two incident ternary distributions. The remaining source can select any of the 64 pairs of neighbor masks and can mix those pairs. The table of each pair is bilinear in the two incident distributions. Rational covers of both weight simplices separate all 26 symmetry classes, hence all 512 Boolean masks. The near-pure certificate gives sector TV distance at least \(10573/27738793472\), including independent ternary encoders, zero weights, stochastic neighbors and arbitrary opposite support. A separate pure certificate gives a margin above \(3.138\times10^{-6}\) on \(r_0\le r\le149/500\). Two ternary edges in one triangle would meet at a station and violate the mask exclusion. Positive direction-0 covariance supplies two further raw symbols on each of the two larger edges.
+
+Under the iid common-rule hypothesis, integrating the rigid coarse count over one iid input identifies the same flag function on all three edges. In direction 1, enumerate all \(2^{25}\) five-type Boolean rules, with continuously varying probabilities. The three observables of the test are the mean, average pair-only probability and budget. They are cubic in the source masses, so each sub-simplex is bounded by the 35 controls of their symmetric trilinear forms. Two integer enumerations of the complete orbit and simplex covers exclude five conditional states at purity throughout the window. The opposite flag needs at least two, giving \(6+2=8\).
+
+For the covariance kernel \(K(X,Y)\) at the endpoints of a shared edge given their respective other inputs, the \(L^1\) distance to separable kernels is at least \(1/800000000\). Rounding a separable kernel of error \(\eta\) to a two-state source by clipping the endpoint profiles of an affine Bernoulli approximation costs at most \(\kappa+2\eta/\kappa\) in TV. Choosing \(\kappa=1/20000\) proves the bound. Approximating through each nonzero pivot gives \(E|\det K_{2\times2}|>3/80000000000\). Eight independent shared-edge copies give an integer score of expectation \(16E[(\det K_{2\times2})^2]>9/(20000000000)^2\).
+
+The binary-edge TV margin also bounds fresh-copy statistics. At either endpoint of a specified shared source, draw three source rows and two independent columns from the other source, with fresh coins at all crossings. If the original binary table is at TV distance \(\delta\) from binary-shared-edge models, the probability of three distinct two-bit row signatures is at least \(3\delta^2/2\). Indeed, replacing each row by its nearer of two prototypes and averaging the other endpoint conditional on its prototype gives a binary-edge comparison. For pair disagreement probabilities \(d_{ij}\) on one fresh column, this implies \(E_k\min(d_{ik},d_{jk})\ge\delta\) for fixed prototypes \(i,j\), and \(E d_{ij}\ge\delta\). If \(x,y,z\) are the three probabilities that one column singles out a given row, two columns distinguish all rows with probability \(2(xy+xz+yz)\). Twice this probability bounds \(\sum_{i<j} d_{ij}\min(d_{ik},d_{jk})\) pointwise. Thus the distinct-row probability exceeds \(3/50000000\) throughout \(\mathcal S\).
+
+On \(\mathcal S\), a fresh \(2\times2\) response grid at any station of an ordinary matched negative table has exactly one rare bit with probability greater than \(1/85\). Cauchy--Schwarz bounds this probability by a decreasing function of the sum of the station's two pair intersections. At the maximum sum \(H_\nu\) the rational enclosure proves the sign. The same strip has TV separation greater than \(1/88\) from ordinary models with a station that tests inequality of independently emitted labels, allowing the comparison means to drift.
+
+\subsection{Certified visibility at the reference angle}
+
+\begin{theorem}\label{thm:visibility}
+At \(r_0\) there is a full ordinary model with raw sizes \((5,5,6)\) at an algebraic visibility \(\nu_{\rm a}=0.9998983333932528678\ldots\). The same visibility is realized with a common deterministic station rule and unequal source weights. Every \(0\le\nu\le\nu_{\rm a}\) is ordinary. On \(47/160\le r\le149/500\), every \(0\le\nu\le0.989\) is ordinary. At \(r_0\), each of the raw-four and negative-binary restricted suprema has the bracket
+\[
+ [4962022927/5000000000,\ 0.992405).
+\]
+The raw-four restriction is one raw edge of size at most four. The negative-binary restriction is one direction-1 edge of size at most two. The lower value is attained with raw sizes \((4,5,5)\).
+\end{theorem}
+
+The high-visibility witness uses ternary marks and the anchor used in Theorem~\ref{thm:local-extension}, together with four pairs of neighbor masks. In the ordering of its selector the mask pairs are \((3,0),(0,3),(1,1),(6,6)\), with bit place values \(4,2,1\) for the local ternary marks. With ternary weights \(x,y,w\), the anchor fixes \(y=(r-x^2)/(2x)\), \(w=1-x-y\). Let \(m=2r^2-r/2\), \(b=1-2a-c\), \(\ell=xy\), and \(e=1-2w\). Solving for selector weights \((a,a,b,c)\) uses
+\[
+ a=\frac{me-r(r-w)}{r(x-e)+\ell e},\qquad
+ c=(m-a\ell)/r,\qquad (1-2a)w^2+ce=m .
+\]
+These equations calibrate all means and all three pairs by direct mask enumeration. With the XOR companion the triple \(cr\) gives \(\nu=(3r^2-3m+cr)/(2q^{3/2})\). The interval certificate checks opposite signs of the last equation at the two trial endpoints and positive weights for every \(r\) in the stated slab. At \(r_0\) a rational interval of width \(10^{-60}\) isolates the visibility. At any admitted angle two stations may privately redraw their rare bits toward independent Bernoulli(\(r\)) outcomes. The matching pair identities persist and at complete redraw the triple corresponds to zero visibility. Continuity attains every intermediate visibility with the same shared alphabets. The common-rule implementation at \(r_0\) uses
+\[
+ W=\begin{pmatrix}0&1&1&0\\0&0&0&1\\0&1&0&1\\1&0&1&0\end{pmatrix}
+\]
+with successive conditional source weights \((w,x,y,0),(a,a,b,c),(x,w,y,0)\). Reading the active rows and columns at the anchor in orders \((0,2,1)\), \((1,2,0)\), respectively, gives the ternary anchor and the same four selector mask pairs up to exchanging the two leaf stations. For the version with fixed incident source laws \((x,y,w),(a,a,b,c)\) and fixed \(3\times4\) response at the corresponding leaf, the optimum physical visibility is \(\min(1,\nu)\) for this algebraic value \(\nu\). The certificate separates all other pairs of deterministic response masks by a supporting plane in two means and an integer-weighted sum of the four caps. Arbitrary other rules and third-source labels are covered by mixtures of those mask pairs.
+
+For the raw-four and negative-binary brackets, the lower witness solves seven linear equations for seven positive rational weights of string and mask choices. Merging equal strings gives conditional sizes \((2,3,3)\). The independent XOR companion gives raw sizes \((4,5,5)\), and an exact signed-amplitude check matches all 64 cells. The upper test with \(r=r_0,\nu\ge0.992405\) uses the binary-edge string reduction and 591,360 strict coefficient signs. Positivity of the opposite-direction covariance forces a raw edge of size at most four to fall within the excluded binary case. The binary candidate space is a continuous image of finite simplices and stochastic kernel cubes, so its strict exclusion at the threshold yields the strict supremum bound. The raw-four restriction inherits this bound.
+
+Two further restricted brackets quantify the cost of common cyclic rules. For an iid, common deterministic direction-1 rule on at most five types, the attained visibility at \(r_0\) is \(0.9998247486724344469\ldots\), and every visibility at or above \(0.9998247758542936436\ldots\), with the threshold specified exactly by \(1-(3312/10^8)/(2q^{3/2})\), is excluded. The five-type checker verifies this with the same complete graph enumeration. For an iid common comparison rule that gives zero within classes and complementary orientations \(K(x,y)+K(y,x)=1\) across classes, the attained algebraic visibility is \(0.9973946027437545430\ldots\), and \(\nu\ge0.99739461\) is excluded. Classes may have diffuse mass and each orientation may use additional label information and private randomness. Four classes and an XOR companion yield 64 exact Born identities at the lower value. The exclusion uses repeated-class and distinct-class triangle counts, with two rational enclosures of the possible class masses and orientation probabilities. The same comparison class is at TV distance at least \(13/100000\) from every matching negative table on \(\mathcal S\), allowing the comparison means to drift. For the broader class of common stochastic cyclic direction-1 rules on iid labels, put \(T_1=\Pr(111)\) and \(D=E[(W(X,Y)+W(Y,X)-1)_+]\). When \(2(1-\nu)q^{3/2}\le 1/200000\) on \(47/160\le r\le149/500\), the directed triangle-density bound gives \(T_1+3D/4>7/1000\), and \(D>1/50000\) on the subinterval \(147/500\le r\le149/500\). To obtain the bound, couple opposite arcs with minimal overlap and apply Razborov's triangle-density lower bound~\cite{Razborov} at edge density \(2r-D\). Each occupied undirected triangle contributes a majority on at least one traversal, giving an upper bound by twice the probability of at least two rare bits, which is controlled by the binary-sector caps.
+
+Two certificates quantify the effect of source restrictions and noise in other regimes. If one edge carries a flag alone in a homogeneous history, its endpoints are independent in both histories by pair matching. For any endpoint pair, let \(\delta\) be its direction-0 rare covariance. Expanding the sign triple gives \(K\le4\delta+\min(8r^2,2r)\): the middle rare outcome with exactly one endpoint rare has mass bounded by the pair sum and by its own mean after symmetrization. At purity \(Q(1-2r)>\min(8r^2,2r)\) for \(0<r<1/2\), so all three direction-0 covariances are positive. For a flag-only edge \(\delta=0\), the ceiling is sharp and yields \(\nu\le0.7771809304748062\ldots\) at \(r_0\). Now let each edge retain its joint endpoint labels with probability \(t\), and otherwise replace them by independent draws from its endpoint marginals within the flag. Let all switches be independent and keep the station kernels fixed. Purity at \(r_0\) requires \(t>0.9807408325098924\ldots\). In each switch pattern the projected pair moments are preserved. If \(x=1-2r_0\), the triple bounds for respectively zero, one, two and three retained edges are \(0,4xr_0^2,\min(8r_0^2,2r_0),\nu_HQ(Y)+3C_{\rm tr}x(x-Y)\), with strict inequality in the last case. The cutoff is the crossing of the resulting cubic Bernstein average with \(Q(x)\). Direction-blind edge marking also excludes the closed noisy rectangle \(R-9/10^{10}\le r\le R,\ 1-1/2500000000\le\nu\le1\). For the fresh, coarse-preserving two-station wirings tested here, a monotone path within the physical family from pure \(r_0\) to \(R\) has final visibility below \(0.984326\).
+
+\subsection{Finite tests at the pure reference angle}
+At \(r_0,\nu=1\) the direction-1 table matching the even-parity XOR companion has a strictly positive extension to 65,536 assignments satisfying the 5,120 labelled equations of the specified \((3,2,2)\) linear inflation. The extension gives every assignment mass at least \(1/6553600000\), with 141 positive orbit increments obtained by exact linear elimination. This establishes feasibility of that test. Ordinary realization of the labelled law at this angle remains open. In any matching pure direction-0 table, fix party \(A\) and write \(j,k,l\) for the pair intersections \(AB,AC,BC\). The rare slice satisfies
+\[
+ r\,\operatorname{Cov}(B,C\mid A=1)
+ \le j+k-r^2-jk/r-h_1
+ \le 3r^2-4r^3-h_1<0 .
+\]
+The initial bound uses the triple equation and the fact that the direction-1 triple is at most its \(BC\) intersection, \(2r^2-l\). The last sign follows by squaring, using \(4(1-r)^3-r(3-4r)^2=(1-2r)^2(4-5r)>0\). In the common slice the two diagonals are at least \(h_1-r^2\) and the off-diagonals at most \(s_1\). Feasibility requires \(H_1\ge0\) and thus \(r>1/8\), where \(h_1-r^2>s_1\) for \(r<1/2\). Consequently every pair of parallel slices has strictly opposite determinant signs. This requires four product components by~\cite{SeigalMontufar}. It also excludes scalar monotone readouts of a jointly Gaussian triple with independent private output coins. After reversing decreasing readouts, the positive marginal covariances force positive latent correlations. Conditioning on the coordinate opposite the largest correlation leaves a nonnegative residual covariance for that pair. Both conditional means increase with the remaining coordinate, so the conditional covariance stays nonnegative when one conditions on its rare output bit. This contradicts the rare-slice sign.
+
+At pure \(r_0\) the minimum TV distance to three-product mixtures under linear matching is \(2\sqrt{(h_1-r^2)r}-r=0.053606413505813397\ldots\), and the lower bound exceeds \(0.057\) with an ordinary negative companion. On \(\mathcal S\) such a companion forces every even direction-0 word to exceed the total mass of its three one-bit neighbors by more than \(1/2000\). The interval signs use the ordinary negative pair-overlap lower bound and the exact cell formulas of Theorem~\ref{thm:completion}.
+
+
+At pure \(r_0\), two ordinary laws reproduce 60 of 64 labelled probabilities and have opposite deviations of magnitude \(s_1/8\) on four cells. Their midpoint is the target. Pooling \(A,B\) exchanges within the all-fine block gives exact ordinary agreement on \(47/160\le r\le59/200,\ 0.999\le\nu\le1\). Throughout the open pure window an ordinary law matches the four all-fine counts and all 56 labelled coarse-containing probabilities. On \(\mathcal S\), exact collision bounds put the matching negative tables more than \(1/100\) in TV from ordinary tables with zero doubleton probabilities.
+
+\section{Pure-state status}\label{sec:open}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Amplitude range & Pure law & Certificate\\
+\midrule
+\((1/\sqrt2,u_N]\) & nonlocal & Theorem~\ref{thm:nonlocal}\\
+\((u_N,u_*)\) & open & includes \(r_0=16641/56641\)\\
+\([u_*,u_0]\) & local & Theorem~\ref{thm:local-extension}\\
+\((u_0,1)\) & nonlocal & Renou et al.~\cite[Theorem~1]{Renou2019}\\
+\bottomrule
+\end{tabular}
+\caption{Classification on \(1/\sqrt2<u<1\). The closed endpoints \(u_N\) and \(u_*\) are defined by~\eqref{eq:hat} and~\eqref{eq:local-star}.}\label{tab:status}
+\end{table}
+
+The open window \(r_*<r<\widehat r_{25}\) has width about \(0.00318256\). It remains open where an ordinary binary triangle satisfies all four caps. The boundary may occur at \(r_*\), and the local set below \(u_0\) could be disconnected.
 
 \section*{Relation to the literature}
-The construction extends the endpoint model of~\cite[App.~D]{Renou2019}. Searches recorded on 27--28 November 2026 (arXiv and citing papers of~\cite{PGR}, the companion repository~\cite{PGRcode}, GitHub, Zenodo, OpenReview and general indexes, with queries such as ``RGB4 triangle local model'' and ``RGB4 0.7504 0.8101'') found no explicit local model for RGB4 at an interior point of $(1/\sqrt2,u_0)$. To the best of our knowledge, Theorem~\ref{thm:main}, which gives an exactly verified triangle-local model on a nondegenerate interval below $u_0$, has not appeared before. A targeted check of the relevant original literature was updated on 30 November 2026. Pl\'avala~\cite{Plavala} studies RGB4 with randomized routing, using additional data from rounds in which the two parties read different source copies. Its discussion of a numerical triangle-local model at $u^2\approx0.785$ refers to the endpoint construction of~\cite{Renou2019}.
+The seven-state construction retained from Version~1 extends~\cite[App.~D]{Renou2019}. The duals build on the inflation analysis and certificates of~\cite{PGR,PGRcode}. Boreiri et al.~\cite{Boreiri} prove an approximate rigidity theorem for parity token counting and use it to certify noise-robust nonlocality for a family of triangle distributions containing RGB4, including a total-variation neighbourhood of radius about \(0.24\%\) around a particular noiseless RGB4 distribution with source-state parameter \(\lambda_0^2=0.22\) and \(w=0\) in their notation. The parity bound of Section~6.1 is an approximate-parity argument of the same kind. The visibility in this paper specifies independent source dephasing. Randomized routing, studied in~\cite{Plavala}, supplies additional observations from rounds in which parties read different copies of a source. Our locality interval concerns \(P_u\) in the triangle model~\eqref{eq:local}. Girardin et al.~\cite{Girardin} revisit RGB4 with a neural-network search for local models and estimate a critical Werner-state visibility near \(0.99\) at \(u^2=0.85\); these numerical white-noise estimates are distinct from the exact classification and the dephasing visibility used here.
+
+\section*{Data and code availability}
+Version~2 supersedes Version~1.0, archived at \href{https://doi.org/10.5281/zenodo.24681921}{doi:10.5281/zenodo.24681921}. The all-versions record is \href{https://doi.org/10.5281/zenodo.24681920}{doi:10.5281/zenodo.24681920}. The ancillary directory contains the scripts, certificate data, outputs, replay commands, runtimes and SHA-256 manifest. Its README and the accompanying verification report index the checks. The interval proofs use exact matching identities and rational certificates. Numerical Born checks supplement these proofs.
 
 \section*{AI statement}
-According to the author's records, the construction, its proof and the results listed as ``record'' in Table~\ref{tab:status} were produced in a series of sessions of OpenAI's Codex (GPT-6.2 models), and each session was reviewed by a separate AI referee (OpenAI GPT-6.2), which also re-ran the exact checks. Anthropic's Claude (Claude Opus~5.5, in Claude Code) wrote this manuscript and the three programs in \texttt{anc/}, and ran them. The author directed the work and is responsible for all statements. These AI checks are not human peer review. No human referee has checked this note, and no part of it has been formalised in a proof assistant. The source locations and bibliographic details were checked against accessible original articles and preprints during the final review.
+Anthropic Claude Code (Claude Opus 5.5) and OpenAI Codex (GPT-6.2) assisted with derivations, code, verification and writing. OpenAI ChatGPT (GPT-6 Pro) reviewed the work, and DeepSeek applied agreed edits to the prior release. The author directed the work and is responsible for the manuscript.
 
-\begin{thebibliography}{99}
+\appendix
+\section{Inflation graphs and dual certificates}\label{app:inflation}
+
+Use the complete tripartite graph \(K_{n_X,n_Y,n_Z}\). Its vertices \(X_i,Y_j,Z_k\) are independent copies of the three source classes. Each pair from different classes carries one response bit at the station incident to those classes, using the corresponding two source copies and its own private coin. Two response bits share a hidden parent exactly when their edges meet. A triangle of response edges is one copy of the binary law. A labelled assignment specifies every response bit; assign one nonnegative mass to each orbit used by the replay, normalized to sum to one per sector. Every graph statistic below is its average over the labelled assignments in the orbit.
+
+\subsection{Coupled two-copy rows}
+In each sector use \(K_{2,2,2}\), with \(12\) response bits and \(4{,}096\) assignments. Independent swaps of the two copies in each class and all permutations of the three source classes give \(144\) orbits. The disjoint triangles \(X_0Y_0Z_0\) and \(X_1Y_1Z_1\) yield the moment matrix \(D_e\) of the main text. The coupling uses the 36 symmetric entries of its displayed difference identity, the 64 upper bounds on \(D_0\), and the pair and triple equations in~\eqref{eq:match}. Within each sector the mean is \(r\). For each disconnected all-one edge pattern with an isolated edge, the pattern probability equals \(r\) times the probability of the remaining edges.
+
+The six size-\(16\) Gram blocks use one \(2\times2\) base pattern on the \(Y_jZ_k\) edges from each class under row and column swaps and transposition. Each wing contains the four edges incident to one \(X_i\). For the size-\(31\) block the wings consist of \(X_iY_i\) and the four edges from \(X_i,Y_i\) to \(Z_0,Z_1\), with the all-zero wing word omitted. The size-\(9\) block is the moment matrix with first row \((1,\mu_e^{\mathsf T})\) and lower-right block \(D_e\).
+
+The extension branches on \(p_0(111)\) in \([0,1/5000]\), \([1/5000,1/1000]\) and \([1/1000,1]\). For a branch \([\ell,h]\), the bounds \([L,U]\) on \(p=p_e(i_*)\) are \([\ell,h]\) for \(e=0,i_*=111\), and \([S_{111}-h,S_{111}-\ell]\) for \(e=1,i_*=000\). The additional rows are the expectations of \((p-L)p_e(i)\), \((U-p)p_e(i)\) for all eight \(i\), and \((p-L)(U-p)\). Their products are entries of \(D_e\).
+
+The stored multipliers are in \texttt{round7\_weights.py} and the three \texttt{round8\_nonlocal\_*.py} data files. The linear multipliers use scale \(10^{12}\), and the integer Gram vectors enter quadratically at scale \(10^{24}\). With \(D=1+z^2\), multiplication by \(D^6\) gives degree at most \(12\) for a fixed dual. Linear blending between duals gives Bernstein degree \(13\). The base slab starts at \(0.6604\), and the extension covers back to \(16509/25000\).
+
+\subsection{Single-direction and four-column rows}
+Use \(K_{2,2,3}\) in direction 1. Its \(16\) response bits give \(65{,}536\) assignments and \(1{,}897\) orbits under copy permutations within each source class and the exchange \(X\leftrightarrow Y\). Its \(K_{2,2,2}\) restriction uses \(Z_0,Z_1\). Enlarging that restriction's symmetry to all permutations of the three classes identifies its \(354\) rooted orbits within the \(144\) full orbits. The symmetry equations equate restriction masses per labelled assignment within each full orbit.
+
+The mean tests use \(X_0Y_0\) and \(X_0Z_0\). For each test, use every binary word on the edges disjoint from its two parents as the flag \(F\), giving 128 and 256 flags, respectively. At triangle \(X_0Y_0Z_0\) use all 32 flags on edges disjoint from its three parents. For triangle word \(w\), its cap statistics are the three indicators of the two-rare words and \((|w|-1)_+\), where \(|w|\) counts the rare bits. The four rows compare the flag-weighted statistics to \(s_1,s_1,s_1,H_1\) times the flag probability.
+
+For the Gram tests, take the reflected classes to be \(Z\), \(X\), \(XY\), \(XZ\), or \(XYZ\). For each reflected class, the first wing uses copy \(0\), the second copy \(1\). The remaining vertices are fixed, including \(Z_2\). The base consists of edges with two fixed endpoints. The first wing consists of edges incident to at least one first-wing vertex and no second-wing vertex, with the other wing defined by reflection. The resulting Gram block sizes are \(16,32,128,64,32\), respectively, for each base word used by the dual.
+
+The single-direction duals are in \texttt{round14\_certificate.py}. The replay multiplies linear-row numerators by \(10^6\) to combine them with the stored integer Gram terms. Clearing \(D^3\) gives degree at most \(6\), elevated to Bernstein degree \(7\) by the linear blending of neighboring duals.
+
+The four-column row uses \(K_{2,2,4}\), with \(20\) bits and \(1{,}048{,}576\) assignments. Every restriction obtained by dropping one \(Z\) copy has the preceding constraint families. The certificate uses one fixed three-column dual from \texttt{round15\_weights.py} at the same scale and sums its orbit-normalized score on the four restrictions. That sum is invariant under all permutations of the four \(Z\) copies. For each of the 16 words on the four \(X_iY_j\) edges, the replay enumerates multisets of four column words drawn from the 16 possibilities, giving \(62{,}016\) cases. It bounds the degree-six numerator on a centered interval by its constant coefficient plus the sum of absolute values of the other coefficients.
+
+\subsection{Slack branches and private-bit calibration}
+Both slack-branch rows use the \(K_{2,2,3}\) assignments, symmetry, Gram blocks and rooted flags above. Split the laws according to whether the total slack in the main text is at least or at most a fixed threshold. For a branch, the corresponding difference between total slack and threshold, with the sign chosen to be nonnegative, can be multiplied by any parent-disjoint triangle flag. Equivalently, split \(2M_1\) at \(H_1+3s_1\) minus that threshold.
+
+The four closed subintervals in \texttt{round17\_slabs.py} use their stored slack thresholds and constant rational bounds on the means, caps and branch threshold in the \(2M_1\) formulation. The lower and upper mean rows each have nonnegative multipliers. The constant bounds give \(15{,}176\) strict orbit signs without a Bernstein conversion. On the final slab the slack threshold is \(0.00035\). The replay combines the first pair of branch duals from \texttt{round17\_slabs.py} with endpoint corrections in \texttt{round18\_endpoint\_weights.py}, using the exact functions of \(z\). The two endpoint duals are linearly blended on the slab, giving degree-seven Bernstein bounds after clearing \(D^3\). Both replays use the \(10^6\) linear-row scaling.
+
+The private-bit calibration row uses the interpolated branch certificate at \(z=64989/100000\). It introduces no new inflation graph. Its scalar replay \texttt{round20\_transport.py} bounds the tolerance for both \(k\)-ranges and both branch duals using 208 controls of degree \(12\). The weighted-count row uses the compression in the main text and an integer simplex cover, without an inflation graph. The accompanying verification report gives the replay commands for all these rows.
+
+\begin{thebibliography}{99}\raggedright
 
 \bibitem{PGR} A.~Pozas-Kerstjens, N.~Gisin and M.-O.~Renou, \emph{Proofs of network quantum nonlocality in continuous families of distributions}, Phys.\ Rev.\ Lett.\ \textbf{130}, 090201 (2023); arXiv:2203.16543.
 
@@ -234,7 +495,11 @@ According to the author's records, the construction, its proof and the results l
 
 \bibitem{Renou2019} M.-O.~Renou, E.~B\"aumer, S.~Boreiri, N.~Brunner, N.~Gisin and S.~Beigi, \emph{Genuine quantum nonlocality in the triangle network}, Phys.\ Rev.\ Lett.\ \textbf{123}, 140401 (2019); arXiv:1905.04902.
 
+\bibitem{RenouBeigi} M.-O.~Renou and S.~Beigi, \emph{Network nonlocality via rigidity of token-counting and color-matching}, Phys.\ Rev.\ A \textbf{105}, 022408 (2022); arXiv:2202.00905.
+
 \bibitem{Krivachy} T.~Kriv\'achy, Y.~Cai, D.~Cavalcanti, A.~Tavakoli, N.~Gisin and N.~Brunner, \emph{A neural network oracle for quantum nonlocality problems in networks}, npj Quantum Inf.\ \textbf{6}, 70 (2020); arXiv:1907.10552.
+
+\bibitem{Girardin} A.~Girardin, M.~M.~Rashidi, G.~Haack, N.~Brunner and A.~Pozas-Kerstjens, \emph{A versatile neural-network toolbox for testing Bell locality in networks}, Quantum Sci.\ Technol.\ \textbf{11}, 035056 (2026); arXiv:2603.24665.
 
 \bibitem{Boreiri} S.~Boreiri, B.~Ulu, N.~Brunner and P.~Sekatski, \emph{Noise-robust proofs of quantum network nonlocality}, Quantum \textbf{9}, 1830 (2025); arXiv:2311.02182.
 
@@ -246,7 +511,16 @@ According to the author's records, the construction, its proof and the results l
 
 \bibitem{Gisin} N.~Gisin, \emph{Entanglement 25 years after quantum teleportation: testing joint measurements in quantum networks}, Entropy \textbf{21}, 325 (2019); arXiv:1809.10901.
 
-\bibitem{Plavala} M.~Pl\'avala, \emph{Randomized routing: ruling out classical networks without trusting source independence}, arXiv:2611.20866 (2026).
+\bibitem{Plavala} M.~Pl\'avala, \emph{Randomized routing: ruling out classical networks without trusting source independence}, arXiv:2611.20866.
+
+
+\bibitem{Finner} H.~Finner, \emph{A generalization of H\"older's inequality and some probability inequalities}, Ann.\ Probab.\ \textbf{20}, 1893--1901 (1992).
+
+\bibitem{FinnerNetwork} M.-O.~Renou, Y.~Wang, S.~Boreiri, S.~Beigi, N.~Gisin and N.~Brunner, \emph{Limits on correlations in networks for quantum and no-signaling resources}, arXiv:1901.08287.
+
+\bibitem{SeigalMontufar} A.~Seigal and G.~Mont\'ufar, \emph{Mixtures and products in two graphical models}, arXiv:1709.05276.
+
+\bibitem{Razborov} A.~A.~Razborov, \emph{On the minimal density of triangles in graphs}, Combin.\ Probab.\ Comput.\ \textbf{17}, 603--618 (2008).
 
 \end{thebibliography}
 

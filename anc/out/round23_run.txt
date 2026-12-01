@@ -1,0 +1,12 @@
+enum strip
+graphs 149572 labelled 33554432 nodes 14010358 leaves 7079965 max_depth 39
+enum point
+graphs 149572 labelled 33554432 nodes 15886426 leaves 8017999 max_depth 57
+replay strip
+independent orbits 149572 labelled 33554432 leaves 7334089 max_depth 38
+replay point
+independent orbits 149572 labelled 33554432 leaves 7988530 max_depth 57
+attained visibility 0.9998247486724344469773281370376087507125454570305579163681530831891591322023542407899403681010952547
+certified upper threshold 0.9998247758542936436204778614880870028215544962498060967378134420030102171297286192829981427211859752
+64-cell maximum absolute error 1.7071403437469E-88
+rational graph-density comparisons and all 64 antiparallel motifs passed

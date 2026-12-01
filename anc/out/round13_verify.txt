@@ -1,0 +1,2 @@
+122 certified simplexes, 0 elementary exclusions, 58560 positive Bernstein entries; minimum numerator 2100772442682163200000
+1025 exact cap cells; covariance, parameter domain and direction-zero bounds passed

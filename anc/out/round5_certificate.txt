@@ -1,0 +1,6 @@
+(29375, 29400) PASS separated=168736 empty=16598 nodes=370667
+(29400, 29450) PASS separated=98570 empty=11109 nodes=219357
+(29450, 29500) PASS separated=29901 empty=4090 nodes=67981
+(29500, 29700) PASS separated=62864 empty=6704 nodes=139135
+(29700, 30000) PASS separated=10128 empty=1397 nodes=23049
+(30000, 30420) PASS separated=2839 empty=402 nodes=6481

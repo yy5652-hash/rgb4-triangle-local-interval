@@ -1,0 +1,4 @@
+visibility closed enclosure integers over 10^60 999898333393252867797635280520800338711044872185175629913514 999898333393252867797635280520800338711044872185175629913515
+pinned sector: 125 strict signs and three interpolated equalities
+slab leaves, endpoint signs, max depth 2053 4106 12
+uniform pinned optimality, positive integer controls 163296

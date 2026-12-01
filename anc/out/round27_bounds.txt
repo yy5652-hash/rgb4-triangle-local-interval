@@ -1,0 +1,2 @@
+PASS: color mass, derivative signs and two exact endpoint gaps
+L corner square gap 373807841099/15625000000000000 F comparison square gap 177258514689/1600000000000000

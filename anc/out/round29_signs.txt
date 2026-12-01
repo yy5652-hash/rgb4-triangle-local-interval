@@ -1,0 +1,1 @@
+270 strictly positive Bernstein coefficients on one enclosing rectangle

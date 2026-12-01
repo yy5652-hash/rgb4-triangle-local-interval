@@ -1,0 +1,3 @@
+r=0.293750 64/64 max absolute error 4E-91
+r=0.293754 64/64 max absolute error 3E-91
+r=0.293758 64/64 max absolute error 3E-91

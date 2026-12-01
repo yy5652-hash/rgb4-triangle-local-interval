@@ -1,0 +1,2 @@
+PASS: direct atom-sum replay of 5120 labeled marginal equations
+PASS: 65536 events, 1897 orbits, 141 positive extra weights, 170 observable-factor equalities; atom floor 1/6553600000

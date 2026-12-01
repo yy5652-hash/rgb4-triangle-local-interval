@@ -1,0 +1,1 @@
+Independent power-basis replay, worst scaled upper bound -6.14618410013558e-08

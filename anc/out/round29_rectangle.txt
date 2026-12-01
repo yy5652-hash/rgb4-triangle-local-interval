@@ -1,0 +1,3 @@
+512 closed r cells, rational P4 and TV signs; TV margin > 2178 / 10^7
+referee-point lower bound 418202567414619418971444636/33020639013933681073473363841
+20 rational sampled response triples exercised

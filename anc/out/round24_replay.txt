@@ -1,0 +1,6 @@
+Both 55-place endpoint signs, noisy strip and referee-point sign passed
+180 exact comparisons across schedules passed
+Monotone-path upper bound at the referee point 0.9843253637958234262655257606826474480731690356526996016
+64 Born cells, transferred visibility 0.98424019129857859227941971107853111372471474607856423511, max error 4.00E-93
+64 Born cells, transferred visibility 0.99999999500000000000000000000000000000000000000000000018, max error 6.00E-93
+64 Born cells, transferred visibility 0.21437013783810090945591603259483566613451556391864289961, max error 5.00E-93

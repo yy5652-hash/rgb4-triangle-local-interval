@@ -1,0 +1,5 @@
+PRL endpoint    64/64  max absolute error 7.0E-101
+lower branch    64/64  max absolute error 6.0E-101
+branch change   64/64  max absolute error 6.0E-101
+upper branch    64/64  max absolute error 1.0E-100
+order cutoff    64/64  max absolute error 7.0E-101

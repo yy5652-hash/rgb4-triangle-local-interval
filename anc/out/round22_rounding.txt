@@ -1,0 +1,3 @@
+exact factor simulation; 120 rational perturbations; 66 with clipping, 34 mixed good/bad
+referee point: exact root signs, positive template weights, 0.99989 < visibility < 0.99990
+eight-copy integer score: 6561 ordered selectors; exact mean 16/729

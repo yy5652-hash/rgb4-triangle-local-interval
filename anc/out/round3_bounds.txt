@@ -1,0 +1,3 @@
+closed interval 14493/50000 47/160 certified leaves 1349
+lower bounds (millionths), a b c x y z w t: 449720 92288 450211 10 433823 90102 13861 0
+u endpoint lies between consecutive multiples of 10^-60 starting at 840386815698580554546173602693874110698398723928400004597625

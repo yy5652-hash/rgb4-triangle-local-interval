@@ -1,0 +1,3 @@
+rational concavity replay 4684 leaves; maximum depth 54
+rational concavity replay 2527 leaves; maximum depth 32
+independent sector/amplitude replay: 64 differences below 1e-80

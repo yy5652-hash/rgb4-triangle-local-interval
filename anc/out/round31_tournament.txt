@@ -1,0 +1,2 @@
+leaves 4695 depth 54 {'roots': 1054, 'order': 71, 'distinct': 683, 'orientation': 2887}
+leaves 2651 depth 32 {'roots': 1190, 'order': 77, 'distinct': 607, 'orientation': 777}

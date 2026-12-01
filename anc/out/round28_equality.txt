@@ -1,0 +1,2 @@
+Leaves and max coordinate splits by common support size: [(1, 0), (1367, 9), (129130, 10), (3251715, 11)]
+Leaves and max coordinate splits by common support size: [(1, 0), (946, 8), (50405, 9), (818220, 10)]

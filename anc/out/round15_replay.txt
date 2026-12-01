@@ -1,0 +1,1 @@
+62016 strict centred-power bounds; positive three-column graph at left endpoint 28156
